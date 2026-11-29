@@ -20,8 +20,181 @@ interface WeekLog {
 
 const WEEKLY_LOGS: WeekLog[] = [
   {
-    range: "Week of Nov 16 – Nov 22, 2026",
+    range: "Week of Nov 23 – Nov 29, 2026",
     badge: "Current Week",
+    activities: [
+      {
+        date: "Nov 29",
+        text: (
+          <>
+            Built and launched{" "}
+            <a
+              href="https://github.com/DDreamer01/autoscript-pro-web"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              autoscript-pro-web
+            </a>
+            , the official Autoscript Pro site with i18n, Learn docs, Terminal HUD, Workers deployment, and a Paystack/USDT licensing portal.
+          </>
+        ),
+      },
+      {
+        date: "Nov 28",
+        text: (
+          <>
+            Approved for a <strong>Burp Suite Professional</strong> 30-day trial (testing pro features and the new Burp AT).
+          </>
+        ),
+      },
+      {
+        date: "Nov 28",
+        text: (
+          <>
+            Signed up for first <strong>Advent of Pwn</strong> on{" "}
+            <a
+              href="https://pwn.college"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              pwn.college
+            </a>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Nov 27",
+        text: (
+          <>
+            Started a <strong>Go</strong> learning repository (
+            <a
+              href="https://github.com/DDreamer01/go"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/go
+            </a>
+            ) with initial <em>Tour of Go</em> exercises.
+          </>
+        ),
+      },
+      {
+        date: "Nov 26",
+        text: (
+          <>
+            Completed all 24 challenges in the <strong>Python Programming</strong> module (DSU Cyber Camps) on pwn.college and published the{" "}
+            <Link href="/writeups/pwn-college/dsu-cyber-camp/python-programming" className="text-sky-400 hover:underline">
+              Python Programming writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Nov 26",
+        text: (
+          <>
+            Created{" "}
+            <a
+              href="https://github.com/DDreamer01/pwn.college"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/pwn.college
+            </a>{" "}
+            repository for pwn.college dojo solutions.
+          </>
+        ),
+      },
+      {
+        date: "Nov 25",
+        text: (
+          <>
+            Solved HTB machine <strong>Topology</strong> (Medium) and published the{" "}
+            <Link href="/writeups/hackthebox/topology" className="text-sky-400 hover:underline">
+              Topology writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Nov 25",
+        text: (
+          <>
+            Solved HTB machine <strong>Cap</strong> (Easy) and published the{" "}
+            <Link href="/writeups/hackthebox/cap" className="text-sky-400 hover:underline">
+              Cap writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Nov 25",
+        text: (
+          <>
+            Solved labs 4 &amp; 5 in PortSwigger&apos;s{" "}
+            <Link href="/writeups/portswigger/mcp-server-vulnerabilities" className="text-sky-400 hover:underline">
+              MCP Server Vulnerabilities
+            </Link>{" "}
+            (<em>authentication fails open</em> &amp; <em>session ID authentication</em>); paused the final lab to complete OAuth 2.0 prerequisites first.
+          </>
+        ),
+      },
+      {
+        date: "Nov 25",
+        text: (
+          <>
+            Published the{" "}
+            <Link href="/notes/neovim-workflow" className="text-sky-400 hover:underline">
+              Neovim Workflow &amp; Keybindings
+            </Link>{" "}
+            cheat sheet under Notes.
+          </>
+        ),
+      },
+      {
+        date: "Nov 24",
+        text: (
+          <>
+            Started PortSwigger Web Security Academy&apos;s new{" "}
+            <Link href="/writeups/portswigger/mcp-server-vulnerabilities" className="text-sky-400 hover:underline">
+              MCP Server Vulnerabilities
+            </Link>{" "}
+            topic and published writeups for the first 3 labs (SQL injection, broken access control, and hidden tools).
+          </>
+        ),
+      },
+      {
+        date: "Nov 23",
+        text: (
+          <>
+            Solved HTB machine <strong>Markup</strong> (Starting Point Tier 2).
+          </>
+        ),
+      },
+      {
+        date: "Nov 23",
+        text: (
+          <>
+            Solved HTB machine <strong>Base</strong>, completing the entire <strong>Hack The Box Starting Point</strong> track, earning the Starting Point badge, and publishing the{" "}
+            <Link href="/writeups/hackthebox/starting-point-tier-2" className="text-sky-400 hover:underline">
+              Starting Point: Tier 2 Walkthrough
+            </Link>
+            .
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    range: "Week of Nov 16 – Nov 22, 2026",
     activities: [
       {
         date: "Nov 22",
@@ -72,6 +245,23 @@ const WEEKLY_LOGS: WeekLog[] = [
               Unified Walkthrough
             </Link>
             .
+          </>
+        ),
+      },
+      {
+        date: "Nov 19",
+        text: (
+          <>
+            Created{" "}
+            <a
+              href="https://github.com/DDreamer01/bug-bounty"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/bug-bounty
+            </a>{" "}
+            for automated bug bounty program research and URL filtering pipelines.
           </>
         ),
       },
@@ -331,11 +521,11 @@ export default function NowPage() {
               <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Working through Hack The Box Academy modules and active lab machines.</span>
+                  <span>Working through Hack The Box active machines and Academy modules.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Solving web vulnerabilities across PortSwigger Academy and working towards the Orange Belt on pwn.college.</span>
+                  <span>Tackling PortSwigger MCP &amp; OAuth 2.0 labs with Burp Suite Professional, and working towards the Orange Belt and Advent of Pwn on pwn.college.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
@@ -352,18 +542,20 @@ export default function NowPage() {
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 select-none">•</span>
                   <span>
-                    Started reading <em>Hacking APIs</em> by Corey J. Ball.
+                    Reading <em>Hacking APIs</em> by Corey J. Ball.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 select-none">•</span>
                   <span>
-                    Red Hat RHCSA study track (<Link href="https://learnrhcsa.com" className="text-sky-400 hover:underline">LearnRHCSA</Link> / DexTutor).
+                    Learning Go via <em>Tour of Go</em> (<a href="https://github.com/DDreamer01/go" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">DDreamer01/go</a>) for small CLI tools and automation.
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 select-none">•</span>
-                  <span>Picking up Go for small systems CLI utilities and automation tooling.</span>
+                  <span>
+                    Shipping web &amp; infra tooling (<a href="https://github.com/DDreamer01/autoscript-pro-web" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">autoscript-pro-web</a>) alongside the Red Hat RHCSA track (<Link href="https://learnrhcsa.com" className="text-sky-400 hover:underline">LearnRHCSA</Link>).
+                  </span>
                 </li>
               </ul>
             </div>
