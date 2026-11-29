@@ -68,7 +68,7 @@ const WEEKLY_LOGS: WeekLog[] = [
         text: (
           <>
             Solved HTB machine <strong>Unified</strong> and published the{" "}
-            <Link href="/writeups/hackthebox/unified" className="text-sky-400 hover:underline">
+            <Link href="/writeups/hackthebox/starting-point-tier-2#1-unified" className="text-sky-400 hover:underline">
               Unified Walkthrough
             </Link>
             .
@@ -254,7 +254,7 @@ const WEEKLY_LOGS: WeekLog[] = [
         date: "Nov 01",
         text: (
           <>
-            Earned <strong>Orange Belt</strong> on pwn.college (<em>Intro to Cybersecurity</em> track) and restructured writeups to modular architecture.
+            Working towards the <strong>Orange Belt</strong> on pwn.college (<em>Intro to Cybersecurity</em> track) and restructured writeups to modular architecture.
           </>
         ),
       },
@@ -299,7 +299,7 @@ const WEEKLY_LOGS: WeekLog[] = [
 ];
 
 export default function NowPage() {
-  const lastUpdated = "November 22, 2026";
+  const lastUpdated = "November 29, 2026";
 
   return (
     <div className="max-w-3xl">
@@ -335,7 +335,7 @@ export default function NowPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Solving web vulnerabilities across PortSwigger Academy and pwn.college.</span>
+                  <span>Solving web vulnerabilities across PortSwigger Academy and working towards the Orange Belt on pwn.college.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
@@ -398,17 +398,30 @@ export default function NowPage() {
                   )}
                 </div>
 
-                <ul className="space-y-2.5 text-sm">
-                  {week.activities.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="font-mono text-xs text-sky-400 whitespace-nowrap pt-0.5 w-16 sm:w-20 shrink-0">
-                        {item.date}
-                      </span>
-                      <span className="text-slate-300 leading-relaxed">
-                        {item.text}
-                      </span>
-                    </li>
-                  ))}
+                <ul className="text-sm">
+                  {week.activities.map((item, idx) => {
+                    const showDate =
+                      idx === 0 || week.activities[idx - 1].date !== item.date;
+
+                    return (
+                      <li
+                        key={idx}
+                        className={`flex items-start gap-3 ${
+                          idx === 0 ? "" : showDate ? "mt-3" : "mt-1.5"
+                        }`}
+                      >
+                        <span
+                          className="font-mono text-xs text-sky-400 whitespace-nowrap pt-0.5 w-16 sm:w-20 shrink-0"
+                          aria-hidden={!showDate}
+                        >
+                          {showDate ? item.date : ""}
+                        </span>
+                        <span className="text-slate-300 leading-relaxed">
+                          {item.text}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
