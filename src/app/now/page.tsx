@@ -20,14 +20,101 @@ interface WeekLog {
 
 const WEEKLY_LOGS: WeekLog[] = [
   {
-    range: "Week of Nov 23 – Nov 29, 2026",
+    range: "Week of Nov 30 – Dec 6, 2026",
     badge: "Current Week",
+    activities: [
+      {
+        date: "Dec 1",
+        text: (
+          <>
+            Updated <strong>imagitech.online</strong> Laboratory Status to include{" "}
+            <a
+              href="https://pro.imagitech.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              pro.imagitech.online
+            </a>
+            , refreshed the{" "}
+            <Link href="/projects/autoscript-pro" className="text-sky-400 hover:underline">
+              Autoscript Pro
+            </Link>{" "}
+            project case study, and synced the Now log.
+          </>
+        ),
+      },
+      {
+        date: "Nov 30",
+        text: (
+          <>
+            Added Brevo email notifications and manual USDT order approval workflows to{" "}
+            <strong>imagitech-admin</strong> and updated <strong>imagitech-api</strong> Worker endpoints.
+          </>
+        ),
+      },
+      {
+        date: "Nov 30",
+        text: (
+          <>
+            Edited and published two Autoscript Pro setup walkthroughs on YouTube (
+            <a
+              href="https://youtu.be/yjg_QeqZ6JY"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              Azure VM setup
+            </a>{" "}
+            and{" "}
+            <a
+              href="https://youtu.be/n7qCnfMJEC0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              One-command install
+            </a>
+            ), embedded them on{" "}
+            <a
+              href="https://pro.imagitech.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              pro.imagitech.online
+            </a>
+            , and polished the 4-column pricing layout and clickable cloud provider links.
+          </>
+        ),
+      },
+      {
+        date: "Nov 30",
+        text: (
+          <>
+            Rewrote the <strong>autoscript-pro</strong> repository <code>README.md</code> with custom dark hero cover, transparent section header banners, censored terminal HUD captures, and desktop UI screenshots.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    range: "Week of Nov 23 – Nov 29, 2026",
     activities: [
       {
         date: "Nov 29",
         text: (
           <>
             Built and launched{" "}
+            <a
+              href="https://pro.imagitech.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              pro.imagitech.online
+            </a>{" "}
+            (
             <a
               href="https://github.com/DDreamer01/autoscript-pro-web"
               target="_blank"
@@ -36,7 +123,7 @@ const WEEKLY_LOGS: WeekLog[] = [
             >
               autoscript-pro-web
             </a>
-            , the official Autoscript Pro site with i18n, Learn docs, Terminal HUD, Workers deployment, and a Paystack/USDT licensing portal.
+            ), the official Autoscript Pro site with i18n, Learn docs, Terminal HUD, Workers deployment, and a Paystack/USDT licensing portal.
           </>
         ),
       },
@@ -554,7 +641,7 @@ export default function NowPage() {
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 select-none">•</span>
                   <span>
-                    Shipping web &amp; infra tooling (<a href="https://github.com/DDreamer01/autoscript-pro-web" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">autoscript-pro-web</a>) alongside the Red Hat RHCSA track (<Link href="https://learnrhcsa.com" className="text-sky-400 hover:underline">LearnRHCSA</Link>).
+                    Shipping web &amp; infra tooling (<a href="https://pro.imagitech.online" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">pro.imagitech.online</a> / <a href="https://github.com/DDreamer01/autoscript-pro-web" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">autoscript-pro-web</a>) alongside the Red Hat RHCSA track (<Link href="https://learnrhcsa.com" className="text-sky-400 hover:underline">LearnRHCSA</Link>).
                   </span>
                 </li>
               </ul>

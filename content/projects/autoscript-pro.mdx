@@ -1,126 +1,119 @@
 ---
 title: "Autoscript Pro"
-description: "Enterprise-grade VPN & SSH orchestration engine for modern VPS infrastructure, featuring multi-protocol tunneling, active session tracking, SQLite accounting, and full Telegram Bot integration."
-date: "2026-07-02"
+description: "Turnkey multi-protocol VPN & SSH orchestration engine for Linux VPS nodes, paired with the pro.imagitech.online web licensing portal, automatic Cloudflare Host/NS DNS, real-time session & quota monitoring, and a Telegram Bot controller."
+date: "2026-12-01"
 github: "https://github.com/DDreamer01/imagitechvpn-pro"
-url: "https://vpn.imagitech.online"
-technologies: ["Bash", "Python", "SQLite3", "Systemd", "Telegram Bot API", "HAProxy", "Xray-core"]
+url: "https://pro.imagitech.online"
+technologies: ["Bash", "C (Static)", "Python", "SQLite3", "Systemd", "HAProxy", "Xray-core", "Cloudflare Workers", "Astro", "Telegram Bot API"]
 featured: true
 published: true
 ---
 
 ## Overview
 
-**Imagitech Autoscript Pro** is an enterprise-grade VPS orchestration engine designed to provision and manage secure multi-protocol proxy environments. Operating from a single-command installer, it deploys a robust, sandboxed suite of services featuring real-time bandwidth accounting, active multi-login prevention, automated ghost process reaping, encrypted backups, and remote Telegram Bot management.
+**ImagiTech Autoscript Pro** turns a clean **Ubuntu (20.04, 22.04, 24.04 LTS)** or **Debian (11, 12 LTS)** x86_64 VPS into a private, sandboxed multi-protocol VPN stack from a single installation command.
+
+The platform pairs an on-host daemon suite under `/opt/imagitech/` with a Cloudflare Workers licensing and DNS edge ([pro.imagitech.online](https://pro.imagitech.online)). Instead of manually wiring certificates, HAProxy SNI routing, and Cloudflare records per server, operators whitelist a VPS IPv4 in the web portal or `@imagivpnbot`, receive automatic `Host (A)` and `SlowDNS (NS)` records within 120 seconds, and deploy in under four minutes.
+
+Key ecosystem repositories and surfaces:
+- **Client Portal & Docs:** [pro.imagitech.online](https://pro.imagitech.online) ([DDreamer01/autoscript-pro-web](https://github.com/DDreamer01/autoscript-pro-web)) featuring trilingual docs (`EN` / `ZH` / `RU`), an interactive Terminal HUD, email OTP onboarding, Paystack/USDT billing, and IP swapping.
+- **Core Scripts Showcase:** [DDreamer01/imagitechvpn-pro](https://github.com/DDreamer01/imagitechvpn-pro)
+- **Video Walkthroughs:** [Part 1: Creating an Azure Ubuntu 24.04 VM](https://youtu.be/yjg_QeqZ6JY) and [Part 2: One-Command Install & Client Provisioning](https://youtu.be/n7qCnfMJEC0).
 
 ## Problem
 
-Building private network infrastructure across modern cloud environments presents several operational challenges:
-1. **Multi-Protocol Complexity**: Deploying SSH, VLESS Reality, Trojan, and SOCKS5 services separately leads to port conflicts, certificate mismatches, and fragmented configuration.
-2. **Resource Exhaustion**: VPS instances are prone to bandwidth overflow and resource hoarding due to zombie tunnels, unauthorized multi-device sharing, and expired user accounts.
-3. **No Headless Control**: Administrators must constantly log into SSH terminal sessions to run root scripts whenever they need to create, query, renew, or remove accounts.
+Deploying and operating multi-protocol tunnel infrastructure across cloud VPS providers introduces recurring friction:
+1. **Port Collisions & Fragile Binaries**: Coordinating OpenSSH, Dropbear, WebSocket injectors, Xray-core, Dante SOCKS5, and SlowDNS on a single IPv4 frequently breaks across OS upgrades or `GLIBC` version mismatches (`Ubuntu 20.04` vs `24.04`).
+2. **Manual DNS & IP Rotation**: Setting up `A` and delegated `NS` records for WebSocket/SlowDNS payloads slows down provisioning every time a server IP is replaced.
+3. **Uncontrolled Session & Quota Drift**: Without continuous polling, expired Linux accounts, shared logins, and unmetered Xray traffic quietly exhaust host bandwidth.
 
 ## Architecture
 
-Autoscript Pro manages network transport using **HAProxy** as a high-performance frontend load-balancer and SNI router. Incoming traffic on port 443 is multiplexed and redirected internally based on TLS SNI fields and protocol signatures.
+Autoscript Pro decouples edge licensing from on-host packet routing. Cloudflare Workers + D1 handle email OTP authentication, license verification, IP swaps, and automated Cloudflare `A`/`NS` DNS mutations, while HAProxy multiplexes incoming port `443`/`80` flows across internal sockets on the VPS.
 
 ```mermaid
 graph TD
-    Client["Client Tunnels"] -->|Port 443/80| HAProxy["HAProxy SNI Router"]
-    HAProxy -->|REALITY XTLS/Vision| Xray["Xray-core Proxy Engine"]
-    HAProxy -->|SSH Transport| Dropbear["Dropbear SSH Daemon"]
-    HAProxy -->|SOCKS5 Proxy| Dante["Dante SOCKS5 Server"]
-    
-    TelegramBot["Telegram Bot Client"] <-->|Bot API| TgService["imagitech-telegram"]
-    TgService <-->|CRUD Commands| CLI["imagitech CLI"]
-    
-    CLI <-->|SQL Queries| DB[("SQLite database.db")]
-    
-    Daemon["imagitech-monitor Daemon"] -->|Every 30s Check| DB
-    Daemon -->|Enforce Limits and Reap| Xray
-    Daemon -->|Kill Sessions| Dropbear
+    Portal["pro.imagitech.online / @imagivpnbot"] -->|Whitelist IP + Auto A/NS| Edge["Cloudflare Workers + D1"]
+    Client["VPN Clients"] -->|TCP 443 / 80| HAProxy["HAProxy SNI & TLS Router"]
+    HAProxy -->|VLESS REALITY / WS TLS| Xray["Xray-core Proxy Engine"]
+    HAProxy -->|WebSocket Payload| WSProxy["Async WS / WSS Injector"]
+    HAProxy -->|SSH Fallback| Dropbear["Dropbear & OpenSSH"]
+    Client -->|UDP 53 -> 5300| DNSTT["DNSTT SlowDNS"]
+    Client -->|UDP 36712 DNAT 1-65535| UDPCustom["UDP Custom"]
+
+    TelegramBot["Telegram Admin Chat"] <-->|Polling API| TgService["imagitech-telegram"]
+    TgService <-->|Headless Commands| CoreBin["imagitech_core (menu / imagitech)"]
+    CoreBin <-->|SQL Queries| DB[("SQLite database.db")]
+
+    Daemon["imagitech-monitor"] -->|30s Poll + gRPC Stats| DB
+    Daemon -->|Quota & Session Guard| Xray
+    Daemon -->|Reap Expired Accounts| Dropbear
+    Guard["imagitech-license-guard.path"] -->|Hourly Heartbeat| Edge
 ```
 
 ## Features
 
-### 🔌 Multi-Protocol Tunneling
-Autoscript Pro configures a comprehensive list of ingress proxy paths:
-- **VLESS Reality (xHTTP/Vision)**: Custom transport with XTLS Vision flow for zero-overhead, camouflage encryption.
-- **WebSocket Tunnels (TLS & Non-TLS)**: Path-routed VMess, VLESS, and Trojan WebSocket proxies for CDN/Cloudflare bypass.
-- **Dropbear & OpenSSH**: Dual SSH entrypoints on specialized port ranges.
-- **DNSTT (SlowDNS)**: Encapsulated DNS tunneling for escaping heavily restricted networks.
-- **UDP Custom**: Direct kernel-optimized UDP transport for gaming and VoIP protocols.
+### Multi-Protocol Tunneling
+- **VLESS REALITY (`xHTTP` & `Vision`)**: XTLS camouflage over TCP `443` without needing a domain certificate, defaulting to `www.yahoo.com` (secondary `www.apple.com`) with 20+ regional SNI presets switchable inside the menu or Telegram bot.
+- **VMess, VLESS & Trojan WebSocket (TLS / Non-TLS)**: Path-routed WebSocket transports behind HAProxy on ports `443`, `80`, and `8080`.
+- **OpenSSH (`22`), Dropbear (`109`, `143`) & Async WS/WSS Proxies**: Python async multiplexers (`ws-proxy.py` and `wss-injector.py`) for payload injection clients.
+- **DNSTT (SlowDNS)**: UDP `53` redirected to `5300` using automatically delegated `ns-<prefix>.imagitech.online` records.
+- **UDP Custom & Dante SOCKS5**: Direct kernel DNAT port-hopping (`1-65535` via UDP `36712`, excluding `53`/`5300`) plus authenticated SOCKS5 (`1080`).
 
-### 🛡️ Active Monitoring & Enforcement
-The system includes a Python background daemon (`daemon.py`) that runs as a systemd service (`imagitech-monitor`). Every 30 seconds, it:
-1. **Prevents Multi-Logins**: Disconnects accounts exceeding their allowed concurrent device quota.
-2. **Bandwidth Accounting**: Gathers Xray stats (via gRPC) and OS statistics (via `/proc/io`) to enforce per-user GB limits.
-3. **Ghost Account Reaper**: Automatically terminates expired subscriptions, removes Linux accounts, and logs activities cleanly.
+### Portability, Active Monitoring & Licensing
+- **Static Core Binary (`imagitech_core`)**: Compiled statically (`gcc -O3 -static`) and symlinked to `/usr/local/sbin/menu` and `/usr/local/bin/imagitech`, eliminating `GLIBC_2.34` portability errors on Ubuntu `20.04` hosts.
+- **30-Second Session & Quota Enforcer (`daemon.py`)**: Polls concurrent SSH/Dropbear logins and Xray gRPC Stats API (`127.0.0.1:10085`) + `/proc/io` byte counters every 30 seconds, locks violators, and sends targeted Telegram alerts.
+- **Cross-Distro Audit Compatibility**: Uses automatic `journalctl` fallback for failed SSH login detection on Debian 12 where `/var/log/auth.log` is absent.
+- **License Heartbeat & Tamper Guard**: Hourly API verification backed by `imagitech-license-guard.path`, paired with D1 storage on the edge to avoid KV write-limit bottlenecks.
+- **Encrypted Disaster Recovery**: OpenSSL `AES-256-CBC` + PBKDF2 backup archives pushed locally, via scheduled cron, or straight to Telegram (`backup_server.py`).
 
-### 🤖 Telegram Bot Controller
-Administrators can completely control their server remotely via Telegram:
-- **One-Click User CRUD**: Create, extend, or delete users using inline keyboards.
-- **Free Trial System**: Automated generation of time-limited free trial connections.
-- **Service & Host Config**: Dynamically switch host domain, NS records, and TLS SNI configurations, or restart systemd units on the fly.
+### Web Portal & Telegram Controller
+- **Web Portal (`pro.imagitech.online`)**: Verify via 6-digit email OTP, add VPS IPs, swap dead server IPs while keeping licenses intact, and pay via Paystack (`NGN`/`USD`) or `USDT` (with December 2026 paywall-free 2-IP access).
+- **Telegram Controller (`imagitech-telegram`)**: Full inline keyboard for `Add SSH`, `Add XRAY`, `Trial SSH`, `Trial XRAY`, `Renew User`, `Online`, `Xray Links`, `Domain & SSL`, `Service Manager`, and `Reboot`.
 
 ## System Layout
 
-To maintain host OS clean-states, the entire environment is sandboxed under `/opt/imagitech/`:
+All runtime binaries, keys, databases, and service scripts are sandboxed under `/opt/imagitech/`:
 
-```
+```text
 /opt/imagitech/
 ├── bin/
-│   └── imagitech              # Headless CLI API router
+│   ├── imagitech_core             # Static multi-call C binary (menu & imagitech CLI)
+│   ├── imagitech                  # CLI command router
+│   ├── btop / speedtest           # System & bandwidth diagnostics
 ├── core/
-│   ├── database.db            # SQLite3 database (schemas shown below)
-│   ├── imagitech.conf         # Global settings config
-│   ├── telegram.conf          # Bot Token & Chat ID definitions
-│   └── keys/                  # Reality/SlowDNS SSL cryptography keys
-├── lib/
-│   └── *.sh                   # Modular installer & database helper functions
+│   ├── database.db                # SQLite3 store (users, uuid, max_logins, data_usage, data_limit, account_type)
+│   ├── imagitech.conf             # Primary domain, NS domain, and port bindings
+│   ├── telegram.conf              # Admin bot token and chat ID
+│   └── keys/                      # reality.priv/pub/sid and dnstt.key/pub
+├── lib/                           # db.sh, users.sh, system.sh, services.sh, installer_utils.sh
+├── menus/                         # main_menu.sh, xray_menu.sh
 └── services/
-    ├── monitor/
-    │   ├── daemon.py          # Python session monitor daemon
-    │   └── telegram-controller.py # Telegram API event engine
-    └── routing/
-        └── ws-proxy.py        # Async WebSocket HTTP injector
+    ├── monitor/                   # daemon.py, telegram-controller.py, backup_server.py
+    └── routing/                   # ws-proxy.py, wss-injector.py
 ```
-
-### SQLite3 Schema Reference (`database.db`)
-
-| Column Name | Data Type | Default / Constraints | Purpose |
-|-------------|-----------|-----------------------|---------|
-| `id` | INTEGER | PRIMARY KEY AUTOINCREMENT | Unique record ID |
-| `username` | TEXT | UNIQUE NOT NULL | Unique account name (Linux PAM user) |
-| `uuid` | TEXT | NULL | Xray core UUID identifier |
-| `protocols` | TEXT | `'ssh,ws,socks'` | Allowed protocols |
-| `account_type` | TEXT | `'SSH'` | Classification (`SSH` or `XRAY`) |
-| `expiry_date` | TEXT | NOT NULL | Expiration timestamp (YYYY-MM-DD HH:MM:SS) |
-| `max_logins` | INTEGER | `2` | Allowed concurrent logins |
-| `bandwidth_limit_mb` | INTEGER | `0` | Bandwidth limit in MB (legacy) |
-| `bandwidth_used_mb` | INTEGER | `0` | Bandwidth used in MB (legacy) |
-| `status` | TEXT | `'ACTIVE'` | Account status (`ACTIVE`, `LOCKED`, `EXPIRED`) |
-| `created_at` | DATETIME | `CURRENT_TIMESTAMP` | Account creation timestamp |
-| `data_usage` | BIGINT | `0` | Real-time byte usage (Upload + Download) |
-| `data_limit` | BIGINT | `0` | Bandwidth quota in bytes (0 = unlimited) |
 
 ## Installation & CLI Usage
 
-Install the orchestrator on a fresh **Ubuntu** or **Debian** LTS server running as `root`:
+1. Whitelist your VPS public IPv4 in the [Client Portal](https://pro.imagitech.online/en/portal/) (or `@imagivpnbot`) and ensure inbound TCP `22, 80, 443, 8080, 8443, 8880` and UDP `53, 36712` are open in your cloud firewall.
+2. Run the 5-phase installer as `root`:
 
 ```bash
+apt update && apt upgrade -y
 bash <(curl -sL https://vpn.imagitech.online/install.sh)
 ```
 
-Once installed, use the interactive terminal UI by typing `menu`, or automate configurations headlessly using the command-line utility:
+3. Launch the interactive TUI with `menu`, or automate workflows via `imagitech`:
 
 ```bash
-# Register a new XRAY subscriber with a 50GB limit for 30 days
-imagitech user add subscriber_name secret_password 30 2 50 XRAY
+# Provision an XRAY user (30 days, max 2 concurrent devices, 50 GB quota)
+imagitech user add alice Pass99! 30 2 50 XRAY
 
-# Generate a 6-hour trial SSH connection
-imagitech user trial tester_name trial_password 6 1 5 SSH
+# Switch REALITY camouflage SNI and inspect live connected users
+imagitech config sni www.apple.com
+imagitech sys online
 
-# Push database & settings state to an encrypted AES-256-CBC backup
+# Install the local Trial HTTP API or create an encrypted AES-256-CBC backup
+imagitech trial-api install 7777
 imagitech sys backup
 ```

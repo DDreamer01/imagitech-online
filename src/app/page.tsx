@@ -75,6 +75,10 @@ export default function HomePage() {
             </div>
             <div className="space-y-1.5 text-xs text-slate-300">
               <div className="flex justify-between">
+                <a href="https://pro.imagitech.online" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-sky-400 transition-colors">pro.imagitech.online</a>
+                <span className="text-emerald-400 font-semibold">Online</span>
+              </div>
+              <div className="flex justify-between">
                 <a href="https://fs.imagitech.online" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-sky-400 transition-colors">fs.imagitech.online</a>
                 <span className="text-emerald-400 font-semibold">Online</span>
               </div>
@@ -104,6 +108,7 @@ export default function HomePage() {
               <span className="text-[10px] text-slate-600">routing</span>
             </div>
             <div className="space-y-1.5 text-xs text-slate-300">
+              <div className="flex justify-between"><span className="text-slate-500">Cloudflare Workers</span> <span>Autoscript Portal</span></div>
               <div className="flex justify-between"><span className="text-slate-500">North Central US</span> <span>Storage Server</span></div>
               <div className="flex justify-between"><span className="text-slate-500">Central US</span> <span>Lookup Gateway</span></div>
               <div className="flex justify-between"><span className="text-slate-500">North Central US</span> <span>README Studio</span></div>
@@ -118,10 +123,10 @@ export default function HomePage() {
               <span className="text-[10px] text-slate-600">engine</span>
             </div>
             <div className="space-y-1.5 text-xs text-slate-300">
-              <div className="flex justify-between"><span className="text-slate-500">Cloud Host</span> <span>Microsoft Azure</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">Operating Sys</span> <span>Debian 13 · Kali</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">Cloud Host</span> <span>Azure · Cloudflare</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">Operating Sys</span> <span>Debian · Ubuntu LTS</span></div>
               <div className="flex justify-between"><span className="text-slate-500">VPN Gateway</span> <span>Xray-core · HAProxy</span></div>
-              <div className="flex justify-between"><span className="text-slate-500">Runtime</span> <span>Next.js 16 · Node 22</span></div>
+              <div className="flex justify-between"><span className="text-slate-500">Runtime</span> <span>Next.js 16 · Astro · D1</span></div>
             </div>
           </div>
         </div>

@@ -29,6 +29,7 @@ const GEAR = [
   {
     category: "Self-Hosted Infrastructure",
     items: [
+      { name: "Autoscript Pro", desc: "Multi-protocol VPN & SSH orchestration engine, Cloudflare Workers licensing portal (pro.imagitech.online), and Telegram controller." },
       { name: "Nextcloud", desc: "Self hosted cloud storage platform." },
       { name: "FileStation", desc: "Python server for uploading and moving files around." },
       { name: "Schlookup", desc: "Retrieve verified administrative address and contact of Universities."},
