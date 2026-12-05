@@ -1,12 +1,12 @@
 ---
 title: "Neovim Workflow & Keybindings"
-date: "2026-11-25"
+date: "2026-12-05"
 category: "Neovim"
-tags: ["neovim", "nvim", "keybindings", "workflow"]
+tags: ["neovim", "nvim", "vim", "keybindings", "workflow"]
 published: true
 ---
 
-Quick reference for working in a 3-pane Neovim layout: **File Explorer** on the left, **Code Editor** in the middle, and **Terminal** on the right.
+Quick reference for working in a 3-pane Neovim layout (**File Explorer** on the left, **Code Editor** in the middle, and **Terminal** on the right) alongside essential daily keybindings for directory navigation, buffers, editing, text objects, and LSP shortcuts.
 
 ---
 
@@ -35,39 +35,46 @@ Quick reference for working in a 3-pane Neovim layout: **File Explorer** on the 
 
 | Action | Keys |
 | :--- | :--- |
-| Move Left (Terminal → Editor → Explorer) | <kbd>Ctrl</kbd> + <kbd>h</kbd> |
-| Move Right (Explorer → Editor → Terminal) | <kbd>Ctrl</kbd> + <kbd>l</kbd> |
+| Move Left (Terminal -> Editor -> Explorer) | <kbd>Ctrl</kbd> + <kbd>h</kbd> |
+| Move Right (Explorer -> Editor -> Terminal) | <kbd>Ctrl</kbd> + <kbd>l</kbd> |
 | Move Down / Up (horizontal splits) | <kbd>Ctrl</kbd> + <kbd>j</kbd> / <kbd>Ctrl</kbd> + <kbd>k</kbd> |
 | Resize pane width | <kbd>Ctrl</kbd> + <kbd>Left</kbd> / <kbd>Right</kbd> |
 | Resize pane height | <kbd>Ctrl</kbd> + <kbd>Up</kbd> / <kbd>Down</kbd> |
 | Make all split panes equal size | <kbd>Space</kbd> then <kbd>s</kbd> <kbd>e</kbd> |
 
-> `<C-h>`, `<C-j>`, `<C-k>`, and `<C-l>` work directly from **Terminal Insert mode** as well—no need to exit insert mode first just to jump back to your code.
+> `<C-h>`, `<C-j>`, `<C-k>`, and `<C-l>` work directly from **Terminal Insert mode** as well, so there is no need to exit insert mode first just to jump back to your code.
 
 ---
 
-### 3. File Explorer (Neo-Tree)
+### 3. Working Directory & Command-Line (`:` Mode)
+
+| Action | Command |
+| :--- | :--- |
+| Print current working directory | `:pwd` |
+| Go up one directory | `:cd ..` |
+| Change to a specific directory (e.g., `~/projects`) | `:cd <path>` |
+| Jump back to the previous directory | `:cd -` |
+| Run shell `ls` without leaving Neovim | `:!ls` / `:!ls -la` |
+| Open a file by path | `:e <filename>` |
+
+---
+
+### 4. File Explorer (Neo-Tree), Search & Buffers
 
 | Action | Keys |
 | :--- | :--- |
-| Move up / down | <kbd>k</kbd> / <kbd>j</kbd> |
+| Move up / down in the tree | <kbd>k</kbd> / <kbd>j</kbd> |
 | Open file / expand folder | <kbd>l</kbd> or <kbd>Enter</kbd> |
 | Collapse folder | <kbd>h</kbd> |
 | Create file or folder (end with `/` for folder) | <kbd>a</kbd> |
-| Rename / Delete | <kbd>r</kbd> / <kbd>d</kbd> |
+| Rename / Delete file or folder | <kbd>r</kbd> / <kbd>d</kbd> |
+| Copy / Move file | <kbd>c</kbd> / <kbd>m</kbd> |
+| Toggle hidden dotfiles | <kbd>H</kbd> |
 | Hide / show explorer for more width | <kbd>Space</kbd> then <kbd>e</kbd> |
-
----
-
-### 4. Editor, Buffers & Diagnostics
-
-| Action | Keys |
-| :--- | :--- |
-| Exit Insert mode | <kbd>j</kbd><kbd>k</kbd> or <kbd>Esc</kbd> |
-| Save file (auto-formats on save) | <kbd>Space</kbd> then <kbd>w</kbd> |
+| Fuzzy find files (Telescope) | <kbd>Space</kbd> then <kbd>f</kbd> <kbd>f</kbd> |
+| Live grep text across the project (Telescope) | <kbd>Space</kbd> then <kbd>f</kbd> <kbd>g</kbd> |
 | Next / Previous open buffer tab | <kbd>Shift</kbd> + <kbd>l</kbd> / <kbd>Shift</kbd> + <kbd>h</kbd> |
-| Toggle Trouble diagnostics (workspace) | <kbd>Space</kbd> then <kbd>x</kbd> <kbd>x</kbd> |
-| Toggle Trouble diagnostics (current file) | <kbd>Space</kbd> then <kbd>x</kbd> <kbd>X</kbd> |
+| Close current buffer | <kbd>Space</kbd> then <kbd>b</kbd> <kbd>d</kbd> (or `:bd`) |
 
 ---
 
@@ -81,3 +88,101 @@ When you are inside the terminal pane:
 | Scroll output in Terminal Normal mode | <kbd>j</kbd> / <kbd>k</kbd> or <kbd>Ctrl</kbd> + <kbd>d</kbd> / <kbd>Ctrl</kbd> + <kbd>u</kbd> |
 | Return to Terminal Insert mode (to type commands) | <kbd>i</kbd> |
 | Jump straight back to code | <kbd>Ctrl</kbd> + <kbd>h</kbd> |
+
+---
+
+### 6. Line, Word & Inline Navigation (Normal Mode)
+
+| Action | Keys |
+| :--- | :--- |
+| Jump to the very start of the line (column 0) | `0` |
+| Jump to the first non-whitespace character on the line | `^` |
+| Jump to the end of the line | `$` |
+| Jump forward / backward / to end of word | `w` / `b` / `e` |
+| Jump forward / backward onto `<char>` on the line (`;` next, `,` prev) | `f<char>` / `F<char>` |
+| Jump forward / backward just before `<char>` | `t<char>` / `T<char>` |
+| Jump to top / bottom of file | `gg` / `G` |
+| Jump to a specific line number | `<number>G` or `:<number>` |
+| Scroll half-page down / up | <kbd>Ctrl</kbd> + <kbd>d</kbd> / <kbd>Ctrl</kbd> + <kbd>u</kbd> |
+| Center the cursor line on screen | `zz` |
+| Jump between matching brackets `()`, `{}`, `[]` | `%` |
+
+---
+
+### 7. Insert Mode & Saving
+
+| Action | Keys |
+| :--- | :--- |
+| Insert before / after cursor | `i` / `a` |
+| Insert at start / end of line | `I` / `A` |
+| Open new line below / above and enter Insert mode | `o` / `O` |
+| Exit Insert mode | <kbd>j</kbd><kbd>k</kbd> or <kbd>Esc</kbd> |
+| Save file (auto-formats on save) | <kbd>Space</kbd> then <kbd>w</kbd> (or `:w`) |
+| Quit window | <kbd>Space</kbd> then <kbd>q</kbd> (or `:q`) |
+| Save and quit | `:wq` or `ZZ` |
+
+---
+
+### 8. Deleting, Changing & Replacing
+
+| Action | Keys |
+| :--- | :--- |
+| Delete character under cursor | `x` |
+| Delete word forward / backward | `dw` / `db` |
+| Delete inner word / a word (with surrounding space) | `diw` / `daw` |
+| Delete (cut) the entire line | `dd` |
+| Delete from cursor to end of line | `D` or `d$` |
+| Delete from cursor to start of line | `d^` / `d0` |
+| Change word (deletes and enters Insert mode) | `cw` / `ciw` |
+| Change entire line / to end of line | `cc` / `C` |
+| Replace a single character under cursor | `r<char>` |
+| Enter Replace mode (overwrite as you type) | `R` |
+| Find and replace across the file (`gc` to confirm each) | `:%s/old/new/g` |
+
+---
+
+### 9. Text Objects (Power Moves)
+
+Combine any operator (`d` delete, `c` change, `y` yank, `v` select) with `i` (inner) or `a` (around):
+
+| Action | Keys |
+| :--- | :--- |
+| Change / delete inside `"quotes"` | `ci"` / `di"` |
+| Change / delete inside `(parentheses)` | `ci(` / `di(` |
+| Change inside `{braces}` / delete entire `{braces}` block | `ci{` / `da{` |
+| Change / delete inside HTML/JSX `<tag>...</tag>` | `cit` / `dit` |
+
+---
+
+### 10. Copy (Yank), Cut, Paste, Undo & Indentation
+
+| Action | Keys |
+| :--- | :--- |
+| Undo last change | `u` |
+| Redo | <kbd>Ctrl</kbd> + <kbd>r</kbd> |
+| Yank (copy) entire line | `yy` |
+| Yank word / inner word | `yw` / `yiw` |
+| Yank to end of line | `y$` |
+| Visual / Visual Line / Visual Block select (then `y` or `d`) | `v` / `V` / <kbd>Ctrl</kbd> + <kbd>v</kbd> |
+| Paste after / before cursor | `p` / `P` |
+| Indent / unindent line (`>` / `<` in Visual mode) | `>>` / `<<` |
+| Auto-indent current line | `==` |
+| Join current line with the line below | `J` |
+| Toggle / uppercase / lowercase word | `g~w` / `gUw` / `guw` |
+
+---
+
+### 11. Search, Repeat & LSP Coding Essentials
+
+| Action | Keys |
+| :--- | :--- |
+| Search forward (`n` next, `N` previous) | `/text` |
+| Search word under cursor forward / backward | `*` / `#` |
+| Repeat the last edit command | `.` |
+| Go to definition | `gd` |
+| Find references | `gr` |
+| Show hover documentation | `K` |
+| Code actions (quick fixes, imports) | <kbd>Space</kbd> then <kbd>c</kbd> <kbd>a</kbd> |
+| Rename symbol across project | <kbd>Space</kbd> then <kbd>r</kbd> <kbd>n</kbd> |
+| Toggle Trouble diagnostics (workspace) | <kbd>Space</kbd> then <kbd>x</kbd> <kbd>x</kbd> |
+| Toggle Trouble diagnostics (current file) | <kbd>Space</kbd> then <kbd>x</kbd> <kbd>X</kbd> |
