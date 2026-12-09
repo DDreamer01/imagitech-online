@@ -1,17 +1,126 @@
 ---
 title: "Git Commands I Use"
-date: "2026-11-05"
+date: "2026-12-09"
 category: "Git"
+tags: ["git", "github", "cli", "version-control"]
 published: true
 ---
 
-Git is a version control system, I mostly use when writing contents for my website and pushing/commiting to Github > my server.
+Git is a version control system I mostly use when writing content for my website and pushing/committing to GitHub to my server.
 
-### Pull Pull
+---
 
-Fetch updated contents from Github (at the same time bypass a particular error I face with my feed.xml.)
+### 1. Syncing & Pulling
+
+Fetch updated content from GitHub (and bypass local conflicts like `feed.xml` when pulling):
 
 ```bash
 git reset --hard main
 git pull origin main
 ```
+
+Other quick sync and status checks:
+
+```bash
+# Check modified, staged, and untracked files
+git status
+
+# Fetch remote changes without merging yet
+git fetch origin
+
+# Reset local branch to match remote main exactly
+git reset --hard origin/main
+```
+
+---
+
+### 2. Inspecting History (`log` & `show`)
+
+Review commit history and inspect individual commits:
+
+```bash
+# Full commit history
+git log
+
+# Compact one-line summary of the last 10 commits
+git log --oneline -n 10
+
+# Show commit history along with changed files
+git log --stat -n 5
+
+# Inspect a specific commit (metadata + full diff)
+git show <commit-hash>
+
+# Show only the file summary for a specific commit
+git show --stat <commit-hash>
+```
+
+---
+
+### 3. Comparing Changes (`diff`)
+
+Check what changed before staging or committing:
+
+```bash
+# Show unstaged changes in the working directory
+git diff
+
+# Show changes already staged for the next commit
+git diff --staged
+
+# Compare changes in a single file
+git diff -- <file>
+
+# Compare two commits
+git diff <commit-1> <commit-2>
+```
+
+---
+
+### 4. Staging, Committing & Amending (`--amend`)
+
+Standard commit flow plus fixing the most recent commit:
+
+```bash
+# Stage all changes (or a specific file)
+git add .
+git add <file>
+
+# Create a commit
+git commit -m "your commit message"
+
+# Change only the last commit message (if nothing new is staged)
+git commit --amend -m "updated commit message"
+
+# Add newly staged changes to the last commit without editing its message
+git commit --amend --no-edit
+
+# Push changes to GitHub (use --force-with-lease if you amended a pushed commit)
+git push origin main
+git push --force-with-lease origin main
+```
+
+---
+
+### 5. Resetting & Undoing (`reset`, `--soft`, `restore`)
+
+Move `HEAD` back or unstage/discard changes depending on how much you want to keep:
+
+```bash
+# Undo the last commit, but keep changes staged (ready to re-commit)
+git reset --soft HEAD~1
+
+# Undo the last commit and unstage changes, keeping edits in your working files (default --mixed)
+git reset HEAD~1
+
+# Undo the last commit and permanently discard all local changes
+git reset --hard HEAD~1
+
+# Unstage a file while keeping its local edits
+git restore --staged <file>
+
+# Discard unstaged edits in a specific file
+git restore <file>
+```
+
+> Use `--soft` when you committed too early or want to combine commits while keeping everything staged. Reserve `--hard` for when you genuinely want to wipe local changes.
