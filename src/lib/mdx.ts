@@ -346,6 +346,12 @@ export const WRITEUP_PLATFORMS: WriteupPlatform[] = [
       "Burp Suite lab solutions from the Web Security Academy, one vulnerability class at a time.",
     hasModules: true,
   },
+  {
+    slug: "overthewire",
+    name: "OverTheWire",
+    description:
+      "Wargame walkthroughs and terminal session logs across OverTheWire, starting with Bandit.",
+  },
 ];
 
 export function getWriteupPlatform(platformSlug: string): WriteupPlatform | null {

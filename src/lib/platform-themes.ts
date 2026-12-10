@@ -52,6 +52,19 @@ export function getPlatformTheme(platformSlug: string): PlatformTheme {
         badge: "border-yellow-500/40 text-yellow-400 group-hover:border-yellow-400 group-hover:text-yellow-300",
         accentBg: "bg-yellow-400",
       };
+    case "overthewire":
+      return {
+        name: "OverTheWire",
+        text: "text-cyan-400",
+        hoverText: "hover:text-cyan-400",
+        border: "border-cyan-500/40",
+        bg: "bg-cyan-950/30",
+        chip: "border-cyan-500/40 text-cyan-400 bg-cyan-950/30",
+        borderHover: "hover:border-cyan-500/60",
+        actionHover: "group-hover:text-cyan-400",
+        badge: "border-cyan-500/40 text-cyan-400 group-hover:border-cyan-400 group-hover:text-cyan-300",
+        accentBg: "bg-cyan-400",
+      };
     default:
       return {
         name: platformSlug,

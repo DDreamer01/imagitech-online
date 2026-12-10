@@ -7,7 +7,7 @@ import { getPlatformTheme } from "@/lib/platform-themes";
 export const metadata: Metadata = {
   title: "Writeups",
   description:
-    "†hε drεαmεr's security writeups: walk-throughs and solutions from pwn.college, HackTheBox, and PortSwigger.",
+    "†hε drεαmεr's security writeups: walk-throughs and solutions from pwn.college, HackTheBox, PortSwigger, and OverTheWire.",
 };
 
 export default function WriteupsHubPage() {
@@ -34,7 +34,7 @@ export default function WriteupsHubPage() {
           Target Platforms
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {WRITEUP_PLATFORMS.map((platform, index) => {
             const writeups = getWriteups(platform.slug);
             const theme = getPlatformTheme(platform.slug);
