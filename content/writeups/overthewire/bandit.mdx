@@ -1,9 +1,9 @@
 ---
 title: "Bandit"
-description: "OverTheWire Bandit walkthrough and session logs (Levels 0 to 16): Linux CLI fundamentals, file inspection, compression chains, SSH keys, nc, nmap, and OpenSSL."
-date: "2026-12-10"
-difficulty: "Levels 0-16"
-status: "in-progress"
+description: "Complete OverTheWire Bandit walkthrough and session logs (Levels 0 to 33): Linux CLI fundamentals, file inspection, compression chains, SSH keys, cron jobs, git workflows, and TLS."
+date: "2026-12-11"
+difficulty: "Levels 0-33"
+status: "completed"
 published: true
 ---
 
@@ -15,7 +15,7 @@ published: true
 > **Host:** `bandit.labs.overthewire.org` (Port `2220`)
 > **Repository:** [DDreamer01/overthewire](https://github.com/DDreamer01/overthewire)
 
-Solutions and terminal session logs for **Bandit**, focused on Linux CLI fundamentals, data extraction, and basic network/TLS interaction. Per OverTheWire's rules, recovered level passwords are masked in this walkthrough.
+Solutions and terminal session logs for **Bandit** (all levels, 0 to 33, complete), focused on Linux CLI fundamentals, data extraction, cron and git workflows, and basic network/TLS interaction. Per OverTheWire's rules, recovered level passwords are masked in this walkthrough.
 
 ---
 
@@ -40,6 +40,23 @@ Solutions and terminal session logs for **Bandit**, focused on Linux CLI fundame
 | **14** | Submit current password to `nc localhost 30000` | [Bandit 14](#bandit-14) |
 | **15** | Submit current password over TLS (`ncat --ssl localhost 30001`) | [Bandit 15](#bandit-15) |
 | **16** | Scan ports `31000-32000` (`nmap -sV`), submit password via `openssl s_client` to retrieve `bandit17` SSH key | [Bandit 16](#bandit-16) |
+| **17** | Find the changed line between two password files (`diff passwords.new passwords.old`) | [Bandit 17](#bandit-17) |
+| **18** | Force a shell on login (`ssh ... "/bin/bash --noprofile --norc"`) | [Bandit 18](#bandit-18) |
+| **19** | Read next password via setuid helper (`./bandit20-do cat /etc/bandit_pass/bandit20`) | [Bandit 19](#bandit-19) |
+| **20** | Feed password to `suconnect` through a listener (`echo "<pass>" \| nc -l -p 4444 &`, `./suconnect 4444`) | [Bandit 20](#bandit-20) |
+| **21** | Read the cron job's `/tmp` output file (`cat /etc/cron.d/cronjob_bandit22`, its script, then the drop file) | [Bandit 21](#bandit-21) |
+| **22** | Derive the cron-copied filename from its MD5 (`echo I am user bandit23 \| md5sum \| cut -d ' ' -f 1`) | [Bandit 22](#bandit-22) |
+| **23** | Plant an executable script in `/var/spool/bandit24/foo/script.sh`, read `/tmp/pass_bandit23_out` | [Bandit 23](#bandit-23) |
+| **24** | Brute-force the 0000-9999 PIN (`awk ... \| nc localhost 30002 \| grep -v -i wrong`) | [Bandit 24](#bandit-24) |
+| **25** | Save `bandit26.sshkey` locally (`chmod 600`) and log in with `ssh -i` | [Bandit 25](#bandit-25) |
+| **26** | Escape the `showtext`/`more` pager via vim (`:set shell=/bin/bash`, `:shell`), then use `./bandit27-do` | [Bandit 26](#bandit-26) |
+| **27** | Clone the level's git repo over SSH; password in its `README` | [Bandit 27](#bandit-27) |
+| **28** | Mine git history for the leaked password (`git log`, `git show`: redacted in HEAD, present in an earlier diff) | [Bandit 28](#bandit-28) |
+| **29** | Search all branches for the password (`git log --all -p`, found on `origin/dev`) | [Bandit 29](#bandit-29) |
+| **30** | Find the hidden tag (`git show-ref` -> `refs/tags/secret`), read it with `git show` | [Bandit 30](#bandit-30) |
+| **31** | Push a gitignored file to the remote (`echo "May I come in?" > key.txt`, `git add -f key.txt`, `git push origin master`) | [Bandit 31](#bandit-31) |
+| **32** | Escape the uppercase-only shell (`$0` spawns a shell), read `/etc/bandit_pass/bandit33` | [Bandit 32](#bandit-32) |
+| **33** | Read `README.txt` (final level, game complete) | [Bandit 33](#bandit-33) |
 
 ---
 
@@ -994,3 +1011,742 @@ chmod 600 sshkey.private
 Like the other lab, copy and save the private key to a file on your local machine and set permissions to 600
 
 > **Password for Bandit 17:** `sshkey.private`
+
+---
+
+## Bandit 17
+
+**Connect:**
+
+```bash
+ssh bandit17@bandit.labs.overthewire.org -p 2220 -i sshkey.private
+```
+
+**Password:** `sshkey.private`
+
+**Session:**
+
+```text
+bandit17@bandit:~$ head passwords.new passwords.old
+==> passwords.new <==
+H5xIzM6PQAYyoMOkhrwF9QvHVdmLxjUM
+0DuUhGHW1WewGvIyp1SnSOTNkiWotJs4
+khL1vwWPFfJ0gLZxBeybaFOHbTYvJ2Kj
+OABJwtDs0wgqlUyTYHaXQoWSBwaaBHJp
+XQpiPM7nHldUrIhS0Cn1EsnAtJvOvzOM
+vfiFgbNmbVVP5hwL1ksRyZ52gcWmMeCd
+8TvK68g6LqmJoTHlGZ5dqemDDaH6tFcV
+qe1vYwGahCMhGDNJ6OybzGAP7wVHAKno
+Ch7gAjwQnAOqUW4fOw61ulPYngOPc4mn
+Fm6YeEDeBVqCgKmNrlQQGNQWNA309wzH
+
+==> passwords.old <==
+H5xIzM6PQAYyoMOkhrwF9QvHVdmLxjUM
+0DuUhGHW1WewGvIyp1SnSOTNkiWotJs4
+khL1vwWPFfJ0gLZxBeybaFOHbTYvJ2Kj
+OABJwtDs0wgqlUyTYHaXQoWSBwaaBHJp
+XQpiPM7nHldUrIhS0Cn1EsnAtJvOvzOM
+vfiFgbNmbVVP5hwL1ksRyZ52gcWmMeCd
+8TvK68g6LqmJoTHlGZ5dqemDDaH6tFcV
+qe1vYwGahCMhGDNJ6OybzGAP7wVHAKno
+Ch7gAjwQnAOqUW4fOw61ulPYngOPc4mn
+Fm6YeEDeBVqCgKmNrlQQGNQWNA309wzH
+bandit17@bandit:~$ diff passwords.new passwords.old
+42c42
+< OQxX…ITXI
+---
+> 1WJHmb0k7TH4piWp9Pd0lsruErLQZrR9
+```
+
+> **Password for Bandit 18:** `OQxX…ITXI`
+
+---
+
+## Bandit 18
+
+**Connect:**
+
+```bash
+ssh bandit18@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `OQxX…ITXI`
+
+**Session:**
+
+```text
+...
+
+Byebye !
+Connection to bandit.labs.overthewire.org closed.
+
+ssh bandit18@bandit.labs.overthewire.org -p 2220 "/bin/bash --noprofile --norc"
+                         _                     _ _ _
+                        | |__   __ _ _ __   __| (_) |_
+                        | '_ \ / _` | '_ \ / _` | | __|
+                        | |_) | (_| | | | | (_| | | |_
+                        |_.__/ \__,_|_| |_|\__,_|_|\__|
+
+
+                      This is an OverTheWire game server.
+            More information on http://www.overthewire.org/wargames
+
+backend: gibson-1
+bandit18@bandit.labs.overthewire.org's password:
+cat readme
+KpsO…dxZI
+```
+
+> **Password for Bandit 19:** `KpsO…dxZI`
+
+---
+
+## Bandit 19
+
+**Connect:**
+
+```bash
+ssh bandit19@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `KpsO…dxZI`
+
+**Session:**
+
+```text
+bandit19@bandit:~$ ls -l
+total 16
+-rwsr-x--- 1 bandit20 bandit19 14880 Oct 25 13:37 bandit20-do
+bandit19@bandit:~$ ./bandit20-do
+Run a command as another user.
+  Example: ./bandit20-do whoami
+bandit19@bandit:~$ ./bandit20-do cat /etc/bandit_pass/bandit20
+4pIj…6pOA
+```
+
+> **Password for Bandit 20:** `4pIj…6pOA`
+
+---
+
+## Bandit 20
+
+**Connect:**
+
+```bash
+ssh bandit20@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `4pIj…6pOA`
+
+**Session:**
+
+```text
+bandit20@bandit:~$ ls -l
+total 16
+-rwsr-x--- 1 bandit21 bandit20 15604 Oct 25 13:37 suconnect
+bandit20@bandit:~$ echo "4pIj…6pOA" | nc -l -p 4444 &
+[1] 59
+bandit20@bandit:~$ ./suconnect 4444
+Read: 4pIj…6pOA
+Password matches, sending next password
+bW9k…a6hY
+[1]+  Done                       echo "4pIj…6pOA" | nc -l -p 4444
+```
+
+> **Password for Bandit 21:** `bW9k…a6hY`
+
+---
+
+## Bandit 21
+
+**Connect:**
+
+```bash
+ssh bandit21@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `bW9k…a6hY`
+
+**Session:**
+
+```text
+bandit21@bandit:~$ cd /etc/cron.d
+bandit21@bandit:/etc/cron.d$ ls -l
+total 36
+-r--r----- 1 root root  47 Oct 25 13:37 behemoth4_cleanup
+-rw-r--r-- 1 root root 127 Oct 26 15:51 clean_tmp
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit22
+-rw-r--r-- 1 root root 122 Oct 25 13:37 cronjob_bandit23
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
+-rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
+-r--r----- 1 root root  48 Oct 25 13:39 leviathan5_cleanup
+-rw------- 1 root root 138 Oct 25 13:39 manpage3_resetpw_job
+-rwx------ 1 root root  52 Oct 25 13:41 otw-tmp-dir
+bandit21@bandit:/etc/cron.d$ cat cronjob_bandit22
+@reboot bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+* * * * * bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+bandit21@bandit:/etc/cron.d$ cat /usr/bin/cronjob_bandit22.sh
+#!/bin/bash
+chmod 644 /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+cat /etc/bandit_pass/bandit22 > /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+bandit21@bandit:/etc/cron.d$ cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+RYVu…QMEz
+```
+
+> **Password for Bandit 22:** `RYVu…QMEz`
+
+---
+
+## Bandit 22
+
+**Connect:**
+
+```bash
+ssh bandit22@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `RYVu…QMEz`
+
+**Session:**
+
+```text
+bandit22@bandit:/etc/cron.d$ ls -l
+total 36
+-r--r----- 1 root root  47 Oct 25 13:37 behemoth4_cleanup
+-rw-r--r-- 1 root root 127 Oct 26 15:51 clean_tmp
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit22
+-rw-r--r-- 1 root root 122 Oct 25 13:37 cronjob_bandit23
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
+-rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
+-r--r----- 1 root root  48 Oct 25 13:39 leviathan5_cleanup
+-rw------- 1 root root 138 Oct 25 13:39 manpage3_resetpw_job
+-rwx------ 1 root root  52 Oct 25 13:41 otw-tmp-dir
+bandit22@bandit:/etc/cron.d$ cat cronjob_bandit23
+@reboot bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null
+* * * * * bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null
+bandit22@bandit:/etc/cron.d$ cat /usr/bin/cronjob_bandit23.sh
+#!/bin/bash
+
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
+bandit22@bandit:/etc/cron.d$ echo I am user bandit23 | md5sum | cut -d ' ' -f 1
+8ca319486bfbbc3663ea0fbe81326349
+bandit22@bandit:/etc/cron.d$ cat /tmp/8ca319486bfbbc3663ea0fbe81326349
+gKXD…rBsw
+```
+
+> **Password for Bandit 23:** `gKXD…rBsw`
+
+---
+
+## Bandit 23
+
+**Connect:**
+
+```bash
+ssh bandit23@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `gKXD…rBsw`
+
+**Session:**
+
+```text
+bandit23@bandit:~$ cd /etc/cron.d
+bandit23@bandit:/etc/cron.d$ ls -l
+total 36
+-r--r----- 1 root root  47 Oct 25 13:37 behemoth4_cleanup
+-rw-r--r-- 1 root root 127 Oct 26 15:51 clean_tmp
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit22
+-rw-r--r-- 1 root root 122 Oct 25 13:37 cronjob_bandit23
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
+-rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
+-r--r----- 1 root root  48 Oct 25 13:39 leviathan5_cleanup
+-rw------- 1 root root 138 Oct 25 13:39 manpage3_resetpw_job
+-rwx------ 1 root root  52 Oct 25 13:41 otw-tmp-dir
+bandit23@bandit:/etc/cron.d$ cat cronjob_bandit24
+@reboot bandit24 /usr/bin/cronjob_bandit24.sh &> /dev/null
+* * * * * bandit24 /usr/bin/cronjob_bandit24.sh &> /dev/null
+bandit23@bandit:/etc/cron.d$ cat /usr/bin/cronjob_bandit24.sh
+#!/bin/bash
+
+shopt -s nullglob
+
+myname=$(whoami)
+
+cd /var/spool/"$myname"/foo || exit
+echo "Executing and deleting all scripts in /var/spool/$myname/foo:"
+for i in * .*;
+do
+    if [ "$i" != "." ] && [ "$i" != ".." ];
+    then
+        echo "Handling $i"
+        owner="$(stat --format "%U" "./$i")"
+        if [ "${owner}" = "bandit23" ] && [ -f "$i" ]; then
+            timeout -s 9 60 "./$i"
+        fi
+        rm -rf "./$i"
+    fi
+
+bandit23@bandit:/etc/cron.d$ ls -ld /var/spool/bandit24/foo
+drwxrwx-wx 7 root bandit24 4096 Dec 11 10:57 /var/spool/bandit24/foo
+bandit23@bandit:/etc/cron.d$ cd /var/spool/bandit24/foo
+bandit23@bandit:/var/spool/bandit24/foo$ vim script.sh
+
+#!/bin/bash
+
+cat /etc/bandit_pass/bandit24 > /tmp/pass_bandit23_out
+chmod 644 /tmp/pass_bandit23_out
+
+bandit23@bandit:/var/spool/bandit24/foo$ chmod +x script.sh
+bandit23@bandit:/var/spool/bandit24/foo$ cat /tmp/pass_bandit23_out
+hVQM…gVXv
+```
+
+> **Password for Bandit 24:** `hVQM…gVXv`
+
+---
+
+## Bandit 24
+
+**Connect:**
+
+```bash
+ssh bandit24@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `hVQM…gVXv`
+
+```text
+bandit24@bandit:~$ awk -v pass="hVQM…gVXv" 'BEGIN {
+  for (i = 0; i <= 9999; i++) {
+    printf "%s %04d\n", pass, i
+  }
+}' | nc -w 3 localhost 30002 | grep -v -i "wrong"
+I am the pincode checker for user bandit25. Please enter the password for user bandit24 and the secret pincode on a single line, separated by a space.
+Correct!
+The password of user bandit25 is SoHf…jx4P
+```
+
+> **Password for Bandit 25:** `SoHf…jx4P`
+
+---
+
+## Bandit 25
+
+**Connect:**
+
+```bash
+ssh bandit25@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `SoHf…jx4P`
+
+**Session:**
+
+```text
+bandit25@bandit:~$ ls
+bandit26.sshkey
+bandit25@bandit:~$ cat bandit26.sshkey
+[redacted: SSH private key]
+```
+
+> **Password for Bandit 26:** `bandit26.sshkey`
+
+---
+
+## Bandit 26
+
+**Connect:**
+
+```bash
+ssh bandit26@bandit.labs.overthewire.org -p 2220 -i bandit26.sshkey
+```
+
+**Password:** `bandit26.sshkey`
+
+**Session:**
+
+On logging in, my connection was immediately interrupted, so I returned back to bandit25 to look at its login shell:
+
+```bash
+bandit25@bandit:~$ grep bandit26 /etc/passwd
+bandit26:x:11026:11026:bandit level 26:/home/bandit26:/usr/bin/showtext
+bandit25@bandit:~$ cat /usr/bin/showtext
+#!/bin/sh
+
+export TERM=linux
+
+exec more ~/text.txt
+exit 0
+```
+
+It's not the usual `/bin/bash`
+What I'd do next is to shrink the HEIGHT only of my terminal to be very small, when on the page I'd enter `v` to open vim and use its command mode. Run `:set shell=/bin/bash` followed by `shell`
+
+```text
+--More--(33%)
+ _                     _ _ _   ___   __
+ | |                   | (_) | |__ \ / /
+:set shell=/bin/bash
+  _                     _ _ _   ___   __
+ | |                   | (_) | |__ \ / /
+:shell
+
+bandit26@bandit:~$
+bandit26@bandit:~$ ls
+bandit27-do  text.txt
+bandit26@bandit:~$ ./bandit27-do cat /etc/bandit_pass/bandit27
+STJL…U9ER
+```
+
+> **Password for Bandit 27:** `STJL…U9ER`
+
+---
+
+## Bandit 27
+
+**Connect:**
+
+```bash
+$ cd /tmp
+$ mkdir -p overthewire/bandit
+$ cd overthewire/bandit
+
+git clone ssh://bandit27-git@bandit.labs.overthewire.org:2220/home/bandit27-git/repo
+```
+
+**Password:** `STJL…U9ER`
+
+**Session:**
+
+```text
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Compressing objects: 100% (2/2), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+❯ ls -la
+total 0
+drwxrwxr-x 3 dreamer dreamer 60 Dec 11 13:09 .
+drwxrwxr-x 3 dreamer dreamer 60 Dec 11 13:06 ..
+drwxrwxr-x 3 dreamer dreamer 80 Dec 11 13:10 repo
+❯ cd repo
+❯ ls -la
+total 4
+drwxrwxr-x 3 dreamer dreamer  80 Dec 11 13:10 .
+drwxrwxr-x 3 dreamer dreamer  60 Dec 11 13:09 ..
+drwxrwxr-x 7 dreamer dreamer 240 Dec 11 13:10 .git
+-rw-rw-r-- 1 dreamer dreamer  68 Dec 11 13:10 README
+❯ cat README
+The password to the next level is: y8Yd…GIeQ
+```
+
+> **Password for Bandit 28:** `y8Yd…GIeQ`
+
+---
+
+## Bandit 28
+
+**Connect:**
+
+```bash
+git clone ssh://bandit28-git@bandit.labs.overthewire.org:2220/home/bandit28-git/repo
+```
+
+**Password:** `y8Yd…GIeQ`
+
+**Session:**
+
+```text
+remote: Enumerating objects: 9, done.
+remote: Counting objects: 100% (9/9), done.
+remote: Compressing objects: 100% (6/6), done.
+remote: Total 9 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (9/9), done.
+Resolving deltas: 100% (2/2), done.
+❯ ls -l
+total 0
+drwxrwxr-x 3 dreamer dreamer 80 Dec 11 13:19 repo
+❯ cd repo
+❯ ls -l
+total 4
+-rw-rw-r-- 1 dreamer dreamer 111 Dec 11 13:19 README.md
+❯ cat README.md
+# Bandit Notes
+Some notes for level29 of bandit.
+
+## credentials
+
+- username: bandit29
+- password: xxxxxxxxxx
+
+git log
+commit 801b85fdfda35a72bed5cf6fad21fce92d76dcc9 (HEAD -> master, origin/master, origin/HEAD)
+Author: Morla Porla <morla@overthewire.org>
+Date:   Sun Oct 25 13:37:24 2026 +0000
+
+    fix info leak
+
+commit df10da19c2625f7c59e071e16030bd587d8c409d
+Author: Morla Porla <morla@overthewire.org>
+Date:   Sun Oct 25 13:37:24 2026 +0000
+
+    add missing data
+
+commit 388bcd3bd1bd2a6d07570282372dcc4653fe9649
+Author: Ben Dover <noone@overthewire.org>
+Date:   Sun Oct 25 13:37:24 2026 +0000
+
+    initial commit of README.md
+
+git show 801b85fdfda35a72bed5cf6fad21fce92d76dcc9
+
+commit 801b85fdfda35a72bed5cf6fad21fce92d76dcc9 (HEAD -> master, origin/master, origin/HEAD)
+Author: Morla Porla <morla@overthewire.org>
+Date:   Sun Oct 25 13:37:24 2026 +0000
+
+    fix info leak
+
+diff --git a/README.md b/README.md
+index 42331d9..5c6457b 100644
+--- a/README.md
++++ b/README.md
+@@ -4,5 +4,5 @@ Some notes for level29 of bandit.
+ ## credentials
+
+ - username: bandit29
+-- password: Em7e…cdt0
++- password: xxxxxxxxxx
+```
+
+> **Password for Bandit 29:** `Em7e…cdt0`
+
+---
+
+## Bandit 29
+
+**Connect:**
+
+```bash
+git clone ssh://bandit29-git@bandit.labs.overthewire.org:2220/home/bandit29-git/repo
+```
+
+**Password:** `Em7e…cdt0`
+
+**Session:**
+
+```text
+remote: Enumerating objects: 16, done.
+remote: Counting objects: 100% (16/16), done.
+remote: Compressing objects: 100% (11/11), done.
+remote: Total 16 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (16/16), done.
+Resolving deltas: 100% (2/2), done.
+❯ cd repo
+❯ ls -l
+total 4
+-rw-rw-r-- 1 dreamer dreamer 131 Dec 11 13:27 README.md
+❯ cat README.md
+# Bandit Notes
+Some notes for bandit30 of bandit.
+
+## credentials
+
+- username: bandit30
+- password: <no passwords in production!>
+
+git branch -a
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/dev
+  remotes/origin/master
+  remotes/origin/sploits-dev
+
+git log --all -p
+commit 8ec20d1b06a44f0273bc6f1871f3ce73d569fed0 (origin/dev)
+Author: Morla Porla <morla@overthewire.org>
+Date:   Sun Oct 25 13:37:26 2026 +0000
+
+    add data needed for development
+
+diff --git a/README.md b/README.md
+index 1af21d3..d395d04 100644
+--- a/README.md
++++ b/README.md
+@@ -4,5 +4,5 @@ Some notes for bandit30 of bandit.
+ ## credentials
+
+ - username: bandit30
+-- password: <no passwords in production!>
++- password: jq9D…USgX
+```
+
+> **Password for Bandit 30:** `jq9D…USgX`
+
+---
+
+## Bandit 30
+
+**Connect:**
+
+```bash
+git clone ssh://bandit30-git@bandit.labs.overthewire.org:2220/home/bandit30-git/repo
+```
+
+**Password:** `jq9D…USgX`
+
+**Session:**
+
+```text
+bandit30-git@bandit.labs.overthewire.org's password:
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (4/4), done.
+❯ ls -l
+total 0
+drwxrwxr-x 3 dreamer dreamer 80 Dec 11 13:52 repo
+❯ cd repo
+❯ ls -l
+total 4
+-rw-rw-r-- 1 dreamer dreamer 30 Dec 11 13:52 README.md
+❯ cat README.md
+just an epmty file... muahaha
+
+❯ git show-ref
+95fc519a42e9776d4a68c68de2c0f8e3931e09c5 refs/heads/master
+95fc519a42e9776d4a68c68de2c0f8e3931e09c5 refs/remotes/origin/HEAD
+95fc519a42e9776d4a68c68de2c0f8e3931e09c5 refs/remotes/origin/master
+6a76bc87a774031428feb5cc910568293c335545 refs/tags/secret
+❯ git show 6a76bc87a774031428feb5cc910568293c335545
+82Nk…pfUf
+```
+
+> **Password for Bandit 31:** `82Nk…pfUf`
+
+---
+
+## Bandit 31
+
+**Connect:**
+
+```bash
+git clone ssh://bandit31-git@bandit.labs.overthewire.org:2220/home/bandit31-git/repo
+```
+
+**Password:** `82Nk…pfUf`
+
+**Session:**
+
+```text
+remote: Enumerating objects: 4, done.
+remote: Counting objects: 100% (4/4), done.
+remote: Compressing objects: 100% (3/3), done.
+Receiving objects: 100% (4/4), done.
+remote: Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+❯ ls -l
+total 0
+drwxrwxr-x 3 dreamer dreamer 100 Dec 11 13:56 repo
+❯ cd repo
+❯ ls -l
+total 4
+-rw-rw-r-- 1 dreamer dreamer 147 Dec 11 13:56 README.md
+❯ cat README.md
+This time your task is to push a file to the remote repository.
+
+Details:
+    File name: key.txt
+    Content: 'May I come in?'
+    Branch: master
+
+❯ echo "May I come in?" > key.txt
+❯ git add key.txt
+The following paths are ignored by one of your .gitignore files:
+key.txt
+hint: Use -f if you really want to add them.
+hint: Disable this message with "git config set advice.addIgnoredFile false"
+❯ git add -f key.txt
+❯ git commit -m "Add key.txt"
+[master 761497a] Add key.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 key.txt
+❯ git push origin master
+...
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 344 bytes | 344.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: ### Attempting to validate files... ####
+remote:
+remote: .oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.oOo.
+remote:
+remote: Well done! Here is the password for the next level:
+remote: pWuj…YvbT
+...
+```
+
+> **Password for Bandit 32:** `pWuj…YvbT`
+
+---
+
+## Bandit 32
+
+**Connect:**
+
+```bash
+ssh bandit32@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `pWuj…YvbT`
+
+**Session:**
+
+```text
+WELCOME TO THE UPPERCASE SHELL
+>> LS
+sh: 1: LS: Permission denied
+>> $0
+$ ls
+uppershell
+$ whoami
+bandit33
+$ cat /etc/bandit_pass/bandit33
+u4P2…FswM
+```
+
+> **Password for Bandit 33:** `u4P2…FswM`
+
+---
+
+## Bandit 33
+
+**Connect:**
+
+```bash
+ssh bandit33@bandit.labs.overthewire.org -p 2220
+```
+
+**Password:** `u4P2…FswM`
+
+**Session:**
+
+```text
+bandit33@bandit:~$ ls
+README.txt
+bandit33@bandit:~$ cat README.txt
+Congratulations on solving the last level of this game!
+
+At this moment, there are no more levels to play in this game. However, we are constantly working
+on new levels and will most likely expand this game with more levels soon.
+Keep an eye out for an announcement on our usual communication channels!
+In the meantime, you could play some of our other wargames.
+
+If you have an idea for an awesome new level, please let us know!
+```
