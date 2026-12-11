@@ -1,20 +1,25 @@
 ---
 title: "Git Commands I Use"
-date: "2026-12-09"
+date: "2026-12-11"
 category: "Git"
-tags: ["git", "github", "cli", "version-control"]
+tags: ["git", "github", "cli", "version-control", "overthewire"]
 published: true
 ---
 
-Git is a version control system I mostly use when writing content for my website and pushing/committing to GitHub to my server.
+Git is a version control system I mostly use when writing content for my website and pushing/committing to GitHub to my server, plus inspecting repositories in wargames like OverTheWire Bandit.
 
 ---
 
-### 1. Syncing & Pulling
+### 1. Cloning, Syncing & Pulling
 
-Fetch updated content from GitHub (and bypass local conflicts like `feed.xml` when pulling):
+Clone a repository (including over SSH on a custom port) or fetch updated content from GitHub (and bypass local conflicts like `feed.xml` when pulling):
 
 ```bash
+# Clone a repository over HTTPS or SSH (custom port)
+git clone <repo-url>
+git clone ssh://<user>@<host>:<port>/path/to/repo
+
+# Reset local branch and pull latest changes
 git reset --hard main
 git pull origin main
 ```
@@ -34,9 +39,9 @@ git reset --hard origin/main
 
 ---
 
-### 2. Inspecting History (`log` & `show`)
+### 2. Inspecting History, Branches & Refs (`log`, `show`, `branch`, `show-ref`)
 
-Review commit history and inspect individual commits:
+Review commit history, inspect branches/tags, and hunt for changes or leaked data across refs:
 
 ```bash
 # Full commit history
@@ -48,11 +53,20 @@ git log --oneline -n 10
 # Show commit history along with changed files
 git log --stat -n 5
 
-# Inspect a specific commit (metadata + full diff)
-git show <commit-hash>
+# Show full commit diffs across ALL branches
+git log --all -p
+
+# Inspect a specific commit, tag, or object hash (metadata + full diff)
+git show <commit-or-ref>
 
 # Show only the file summary for a specific commit
 git show --stat <commit-hash>
+
+# List all local and remote-tracking branches
+git branch -a
+
+# List every reference in the repo (heads, remotes, tags, hidden refs)
+git show-ref
 ```
 
 ---
@@ -77,14 +91,17 @@ git diff <commit-1> <commit-2>
 
 ---
 
-### 4. Staging, Committing & Amending (`--amend`)
+### 4. Staging, Committing & Amending (`--amend`, `add -f`)
 
-Standard commit flow plus fixing the most recent commit:
+Standard commit flow, force-adding ignored files, and fixing the most recent commit:
 
 ```bash
 # Stage all changes (or a specific file)
 git add .
 git add <file>
+
+# Force-stage a file that is normally ignored by .gitignore
+git add -f <file>
 
 # Create a commit
 git commit -m "your commit message"
@@ -95,8 +112,9 @@ git commit --amend -m "updated commit message"
 # Add newly staged changes to the last commit without editing its message
 git commit --amend --no-edit
 
-# Push changes to GitHub (use --force-with-lease if you amended a pushed commit)
+# Push changes to a branch (use --force-with-lease if you amended a pushed commit)
 git push origin main
+git push origin master
 git push --force-with-lease origin main
 ```
 
