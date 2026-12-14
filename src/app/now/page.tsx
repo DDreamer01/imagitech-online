@@ -20,9 +20,334 @@ interface WeekLog {
 
 const WEEKLY_LOGS: WeekLog[] = [
   {
-    range: "Week of Nov 30 – Dec 6, 2026",
+    range: "Week of Dec 14 – Dec 20, 2026",
     badge: "Current Week",
     activities: [
+      {
+        date: "Dec 14",
+        text: (
+          <>
+            Completed <strong>The Beginner&apos;s Guide</strong> on <strong>picoCTF</strong>, created{" "}
+            <a
+              href="https://github.com/DDreamer01/picoCTF"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/picoCTF
+            </a>
+            , and published the{" "}
+            <Link href="/writeups/picoctf/the-beginners-guide" className="text-sky-400 hover:underline">
+              Beginner&apos;s Guide writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    range: "Week of Dec 7 – Dec 13, 2026",
+    activities: [
+      {
+        date: "Dec 13",
+        text: (
+          <>
+            Signed up on <strong>picoCTF</strong> (CyLab Security Academy).
+          </>
+        ),
+      },
+      {
+        date: "Dec 13",
+        text: (
+          <>
+            Updated{" "}
+            <a
+              href="https://github.com/DDreamer01/neovim"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/neovim
+            </a>{" "}
+            to enable word wrapping (<code>linebreak</code> and <code>breakindent</code>).
+          </>
+        ),
+      },
+      {
+        date: "Dec 11",
+        text: (
+          <>
+            Completed all 34 levels of <strong>OverTheWire Bandit</strong> (0–33) in{" "}
+            <a
+              href="https://github.com/DDreamer01/overthewire"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/overthewire
+            </a>{" "}
+            and published the complete{" "}
+            <Link href="/writeups/overthewire/bandit" className="text-sky-400 hover:underline">
+              Bandit walkthrough
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 11",
+        text: (
+          <>
+            Updated{" "}
+            <Link href="/notes/git-commands" className="text-sky-400 hover:underline">
+              Git Commands I Use
+            </Link>{" "}
+            notes with commands practiced in OverTheWire Bandit (<code>clone</code>, <code>branch -a</code>, <code>show-ref</code>, <code>log --all -p</code>, and <code>add -f</code>).
+          </>
+        ),
+      },
+      {
+        date: "Dec 10",
+        text: (
+          <>
+            Solved HTB machine <strong>Secret</strong> and published the{" "}
+            <Link href="/writeups/hackthebox/secret" className="text-sky-400 hover:underline">
+              Secret writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 10",
+        text: (
+          <>
+            Launched the <strong>OverTheWire</strong> writeups section with Bandit Levels 0–16.
+          </>
+        ),
+      },
+      {
+        date: "Dec 9",
+        text: (
+          <>
+            Progressed in{" "}
+            <a
+              href="https://github.com/DDreamer01/go"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/go
+            </a>{" "}
+            to <em>An Idiomatic Approach to Real-World Go Programming</em>.
+          </>
+        ),
+      },
+      {
+        date: "Dec 9",
+        text: (
+          <>
+            Expanded{" "}
+            <a
+              href="https://github.com/DDreamer01/pwn.college"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/pwn.college
+            </a>{" "}
+            with <strong>Computing 101</strong>, <strong>Fundamentals</strong>, <strong>Linux Luminarium</strong>, and Web/Networking history solves.
+          </>
+        ),
+      },
+      {
+        date: "Dec 9",
+        text: (
+          <>
+            Expanded{" "}
+            <Link href="/notes/git-commands" className="text-sky-400 hover:underline">
+              Git Commands I Use
+            </Link>{" "}
+            notes with <code>log</code>, <code>diff</code>, <code>show</code>, <code>reset --soft</code>, and <code>commit --amend</code>.
+          </>
+        ),
+      },
+      {
+        date: "Dec 8",
+        text: (
+          <>
+            Completed HTB Academy module: <strong>Incident Handling Process</strong> and earned the <strong>Panoptic</strong> badge.
+          </>
+        ),
+      },
+      {
+        date: "Dec 8",
+        text: (
+          <>
+            Scaffolded{" "}
+            <a
+              href="https://github.com/DDreamer01/HackTheBox"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/HackTheBox
+            </a>{" "}
+            with Starting Point, retired machines, and CJCA/CPTS study notes, and refreshed{" "}
+            <a
+              href="https://github.com/DDreamer01/DDreamer01"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              GitHub profile
+            </a>{" "}
+            badges.
+          </>
+        ),
+      },
+      {
+        date: "Dec 8",
+        text: (
+          <>
+            Hardened XSS escaping, reset password copy, and submit guards in{" "}
+            <a
+              href="https://github.com/DDreamer01/autoscript-pro-web"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              autoscript-pro-web
+            </a>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 7",
+        text: (
+          <>
+            Solved HTB machine <strong>Return</strong> and published the{" "}
+            <Link href="/writeups/hackthebox/return" className="text-sky-400 hover:underline">
+              Return writeup
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 7",
+        text: (
+          <>
+            Completed HTB Academy module: <strong>Using the Metasploit Framework</strong>.
+          </>
+        ),
+      },
+      {
+        date: "Dec 7",
+        text: (
+          <>
+            Spent 3+ hours testing CVEs on Hack The Box&apos;s new machine <strong>Spindle</strong>.
+          </>
+        ),
+      },
+    ],
+  },
+  {
+    range: "Week of Nov 30 – Dec 6, 2026",
+    activities: [
+      {
+        date: "Dec 5",
+        text: (
+          <>
+            Merged programmer keybindings into{" "}
+            <Link href="/notes/neovim-workflow" className="text-sky-400 hover:underline">
+              Neovim Workflow &amp; Keybindings
+            </Link>{" "}
+            notes.
+          </>
+        ),
+      },
+      {
+        date: "Dec 4",
+        text: (
+          <>
+            Practiced Go exercises (<em>Go by Example</em>) in{" "}
+            <a
+              href="https://github.com/DDreamer01/go"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              DDreamer01/go
+            </a>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 2–3",
+        text: (
+          <>
+            Created researcher account on{" "}
+            <a
+              href="https://app.intigriti.com/profile/ddreamer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              Intigriti
+            </a>{" "}
+            (<code>ddreamer</code>) and completed profile setup.
+          </>
+        ),
+      },
+      {
+        date: "Dec 2",
+        text: (
+          <>
+            Embedded Linux, Android, Windows, and Telegram Bot walkthroughs on{" "}
+            <a
+              href="https://pro.imagitech.online"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sky-400 hover:underline"
+            >
+              pro.imagitech.online
+            </a>
+            , fixed SVG FOUC, and opened free IP whitelisting through Jan 1.
+          </>
+        ),
+      },
+      {
+        date: "Dec 1",
+        text: (
+          <>
+            Solved HTB machines <strong>Sau</strong>, <strong>Busqueda</strong>, and <strong>Photobomb</strong>, earned an HTB badge, and published writeups for{" "}
+            <Link href="/writeups/hackthebox/sau" className="text-sky-400 hover:underline">
+              Sau
+            </Link>
+            ,{" "}
+            <Link href="/writeups/hackthebox/busqueda" className="text-sky-400 hover:underline">
+              Busqueda
+            </Link>
+            , and{" "}
+            <Link href="/writeups/hackthebox/photobomb" className="text-sky-400 hover:underline">
+              Photobomb
+            </Link>
+            .
+          </>
+        ),
+      },
+      {
+        date: "Dec 1",
+        text: (
+          <>
+            Posted Cybersecurity November Dump (17 HTB machines, 8 HTB Academy modules, 5 PortSwigger MCP labs, and pwn.college progress).
+          </>
+        ),
+      },
       {
         date: "Dec 1",
         text: (
@@ -41,6 +366,18 @@ const WEEKLY_LOGS: WeekLog[] = [
               Autoscript Pro
             </Link>{" "}
             project case study, and synced the Now log.
+          </>
+        ),
+      },
+      {
+        date: "Nov 30",
+        text: (
+          <>
+            Solved HTB machine <strong>Pilgrimage</strong> and published the{" "}
+            <Link href="/writeups/hackthebox/pilgrimage" className="text-sky-400 hover:underline">
+              Pilgrimage writeup
+            </Link>
+            .
           </>
         ),
       },
@@ -576,7 +913,7 @@ const WEEKLY_LOGS: WeekLog[] = [
 ];
 
 export default function NowPage() {
-  const lastUpdated = "November 29, 2026";
+  const lastUpdated = "December 14, 2026";
 
   return (
     <div className="max-w-3xl">
@@ -608,15 +945,15 @@ export default function NowPage() {
               <ul className="space-y-2 text-sm text-slate-300">
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Working through Hack The Box active machines and Academy modules.</span>
+                  <span>Working through Hack The Box active machines, Academy modules, and CJCA/CPTS study notes.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Tackling PortSwigger MCP &amp; OAuth 2.0 labs with Burp Suite Professional, and working towards the Orange Belt and Advent of Pwn on pwn.college.</span>
+                  <span>Tackling picoCTF challenges, PortSwigger MCP &amp; OAuth 2.0 labs with Burp Suite Pro, and working towards the Orange Belt on pwn.college.</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-sky-400 select-none">•</span>
-                  <span>Hunting on private bug bounty programs with focus on business logic &amp; API flaws.</span>
+                  <span>Hunting on Intigriti and private bug bounty programs with focus on business logic &amp; API flaws.</span>
                 </li>
               </ul>
             </div>
@@ -635,7 +972,7 @@ export default function NowPage() {
                 <li className="flex items-start gap-2">
                   <span className="text-emerald-400 select-none">•</span>
                   <span>
-                    Learning Go via <em>Tour of Go</em> (<a href="https://github.com/DDreamer01/go" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">DDreamer01/go</a>) for small CLI tools and automation.
+                    Learning Go (<a href="https://github.com/DDreamer01/go" target="_blank" rel="noopener noreferrer" className="text-sky-400 hover:underline">DDreamer01/go</a>: <em>Tour of Go</em>, <em>Go by Example</em>, and <em>An Idiomatic Approach to Real-World Go Programming</em>).
                   </span>
                 </li>
                 <li className="flex items-start gap-2">
