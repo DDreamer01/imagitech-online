@@ -52,6 +52,19 @@ export function getPlatformTheme(platformSlug: string): PlatformTheme {
         badge: "border-yellow-500/40 text-yellow-400 group-hover:border-yellow-400 group-hover:text-yellow-300",
         accentBg: "bg-yellow-400",
       };
+    case "picoctf":
+      return {
+        name: "picoCTF",
+        text: "text-rose-400",
+        hoverText: "hover:text-rose-400",
+        border: "border-rose-500/40",
+        bg: "bg-rose-950/30",
+        chip: "border-rose-500/40 text-rose-400 bg-rose-950/30",
+        borderHover: "hover:border-rose-500/60",
+        actionHover: "group-hover:text-rose-400",
+        badge: "border-rose-500/40 text-rose-400 group-hover:border-rose-400 group-hover:text-rose-300",
+        accentBg: "bg-rose-400",
+      };
     case "overthewire":
       return {
         name: "OverTheWire",

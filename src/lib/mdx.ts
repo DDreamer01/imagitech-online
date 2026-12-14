@@ -352,6 +352,12 @@ export const WRITEUP_PLATFORMS: WriteupPlatform[] = [
     description:
       "Wargame walkthroughs and terminal session logs across OverTheWire, starting with Bandit.",
   },
+  {
+    slug: "picoctf",
+    name: "picoCTF",
+    description:
+      "CyLab Security Academy beginner CTF walkthroughs: connection basics, encoding, searching and inspection, Python password cracking, and mixed challenges.",
+  },
 ];
 
 export function getWriteupPlatform(platformSlug: string): WriteupPlatform | null {

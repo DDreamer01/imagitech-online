@@ -7,7 +7,7 @@ import { getPlatformTheme } from "@/lib/platform-themes";
 export const metadata: Metadata = {
   title: "Writeups",
   description:
-    "†hε drεαmεr's security writeups: walk-throughs and solutions from pwn.college, HackTheBox, PortSwigger, and OverTheWire.",
+    "†hε drεαmεr's security writeups: walk-throughs and solutions from pwn.college, HackTheBox, PortSwigger, OverTheWire, and picoCTF.",
 };
 
 export default function WriteupsHubPage() {
