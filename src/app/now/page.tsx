@@ -938,7 +938,7 @@ export default function NowPage() {
             Current Focus
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 border border-slate-800 bg-slate-950/30">
+            <div className="p-4 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static">
               <span className="font-mono text-xs uppercase tracking-wider text-sky-400 font-semibold block mb-2">
                 Offensive Security &amp; Labs
               </span>
@@ -958,7 +958,7 @@ export default function NowPage() {
               </ul>
             </div>
 
-            <div className="p-4 border border-slate-800 bg-slate-950/30">
+            <div className="p-4 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static">
               <span className="font-mono text-xs uppercase tracking-wider text-emerald-400 font-semibold block mb-2">
                 Reading &amp; Engineering
               </span>
@@ -1001,7 +1001,7 @@ export default function NowPage() {
             {WEEKLY_LOGS.map((week) => (
               <div
                 key={week.range}
-                className="border border-slate-800 bg-slate-950/20 p-5 space-y-4"
+                className="border border-slate-800 bg-slate-950/20 light:bg-slate-900 brutal-card-static p-5 space-y-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
                   <h3 className="text-sm sm:text-base font-bold font-mono text-slate-100 flex items-center gap-2">

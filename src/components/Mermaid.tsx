@@ -14,10 +14,21 @@ export default function Mermaid({ chart }: MermaidProps) {
   const [error, setError] = useState<string | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [isLight, setIsLight] = useState(false);
   const idRef = useRef<string>(`mermaid-${++mermaidCount}`);
 
   useEffect(() => {
     setMounted(true);
+    const updateTheme = () => {
+      setIsLight(document.documentElement.classList.contains("light"));
+    };
+    updateTheme();
+    const observer = new MutationObserver(updateTheme);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -28,20 +39,34 @@ export default function Mermaid({ chart }: MermaidProps) {
         const mermaid = (await import("mermaid")).default;
         mermaid.initialize({
           startOnLoad: false,
-          theme: "dark",
+          theme: isLight ? "default" : "dark",
           securityLevel: "loose",
-          themeVariables: {
-            background: "#181818",
-            primaryColor: "#222222",
-            primaryTextColor: "#F2F2F2",
-            lineColor: "#CF7253",
-            fontSize: "13px",
-            fontFamily: "var(--font-mono)",
-          },
+          themeVariables: isLight
+            ? {
+                background: "#F7F6F2",
+                primaryColor: "#E3E0D9",
+                primaryTextColor: "#1C1917",
+                primaryBorderColor: "#1C1917",
+                lineColor: "#B55437",
+                secondaryColor: "#EDEBE8",
+                tertiaryColor: "#F7F6F2",
+                fontSize: "13px",
+                fontFamily: "var(--font-mono)",
+              }
+            : {
+                background: "#181818",
+                primaryColor: "#222222",
+                primaryTextColor: "#F2F2F2",
+                lineColor: "#CF7253",
+                fontSize: "13px",
+                fontFamily: "var(--font-mono)",
+              },
         });
 
         const cleanedChart = chart.trim();
-        const { svg: renderedSvg } = await mermaid.render(idRef.current, cleanedChart);
+        const renderId = `mermaid-${++mermaidCount}`;
+        idRef.current = renderId;
+        const { svg: renderedSvg } = await mermaid.render(renderId, cleanedChart);
         if (active) {
           setSvg(renderedSvg);
           setError(null);
@@ -60,7 +85,7 @@ export default function Mermaid({ chart }: MermaidProps) {
     return () => {
       active = false;
     };
-  }, [chart]);
+  }, [chart, isLight]);
 
   // Lock scroll when zoomed
   useEffect(() => {
@@ -85,7 +110,7 @@ export default function Mermaid({ chart }: MermaidProps) {
 
   if (!svg) {
     return (
-      <div className="my-6 flex items-center justify-center p-8 border border-edge bg-surface/20 text-content-muted font-mono text-xs animate-pulse">
+      <div className="my-6 flex items-center justify-center p-8 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static text-slate-400 font-mono text-xs animate-pulse">
         Rendering diagram...
       </div>
     );
@@ -93,16 +118,16 @@ export default function Mermaid({ chart }: MermaidProps) {
 
   return (
     <>
-      <div className="my-6 relative group border border-edge bg-surface/30 p-5 overflow-hidden transition-all hover:border-brand/50">
-        <div className="flex items-center justify-between pb-3 mb-2 border-b border-edge/60 text-xs font-mono text-content-muted">
+      <div className="my-6 relative group border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static p-5 overflow-hidden transition-all hover:border-sky-400/50">
+        <div className="flex items-center justify-between pb-3 mb-2 border-b border-slate-800/80 text-xs font-mono text-slate-400">
           <span className="flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-brand"></span>
+            <span className="w-2 h-2 bg-sky-400"></span>
             Architecture Flowchart
           </span>
           <button
             onClick={() => setIsZoomed(true)}
             type="button"
-            className="flex items-center gap-1 px-2 py-0.5 border border-edge bg-canvas/60 hover:bg-surface-elevated hover:text-brand transition-colors text-[11px]"
+            className="flex items-center gap-1 px-2 py-0.5 border border-slate-800 bg-slate-950/60 light:bg-sky-950 brutal-btn hover:bg-slate-900 hover:text-sky-400 transition-colors text-[11px] cursor-pointer"
             aria-label="Zoom diagram"
           >
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -122,21 +147,21 @@ export default function Mermaid({ chart }: MermaidProps) {
       {/* Click-to-Zoom Modal */}
       {mounted && isZoomed && createPortal(
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/90 backdrop-blur-sm p-4 md:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/90 backdrop-blur-sm p-4 md:p-8"
           onClick={() => setIsZoomed(false)}
         >
           <div 
-            className="relative max-w-5xl w-full max-h-[90vh] bg-surface border border-edge p-6 shadow-2xl overflow-auto flex flex-col"
+            className="relative max-w-5xl w-full max-h-[90vh] bg-slate-900 border border-slate-800 brutal-card-static p-6 shadow-2xl overflow-auto flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between pb-4 border-b border-edge mb-4">
-              <span className="font-mono text-sm font-bold text-content-main">
+            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
+              <span className="font-mono text-sm font-bold text-slate-100">
                 Architecture Diagram View
               </span>
               <button
                 onClick={() => setIsZoomed(false)}
                 type="button"
-                className="p-1.5 text-content-muted hover:text-content-main hover:bg-surface-elevated transition-colors"
+                className="p-1.5 text-slate-400 hover:text-slate-100 hover:bg-slate-800 transition-colors cursor-pointer"
                 aria-label="Close zoomed view"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

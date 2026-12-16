@@ -47,7 +47,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
   if (!items || items.length === 0) return null;
 
   return (
-    <nav className="border border-slate-800 bg-slate-950/30 p-4 font-mono transition-all">
+    <nav className="border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static p-4 font-mono transition-all">
       <button
         type="button"
         onClick={() => setIsCollapsed((prev) => !prev)}
@@ -83,7 +83,7 @@ export default function TableOfContents({ items }: TableOfContentsProps) {
                 className={`block py-1 pl-2.5 border-l-2 transition-all duration-150 truncate ${
                   activeId === item.id
                     ? "border-sky-400 text-sky-400 font-semibold bg-sky-950/20"
-                    : "border-slate-850 text-slate-400 hover:text-slate-200 hover:border-slate-600"
+                    : "border-slate-800 text-slate-400 hover:text-slate-200 hover:border-slate-600"
                 }`}
               >
                 {item.text}

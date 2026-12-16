@@ -94,7 +94,7 @@ export default async function WriteupPlatformPage({ params }: PageProps) {
               <Link
                 key={mod.slug}
                 href={`/writeups/${platformSlug}/${mod.slug}`}
-                className="group block border border-slate-800 bg-slate-950/40 p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40"
+                className="group block border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900"
               >
                 <div className="flex flex-wrap items-center gap-2 font-mono text-xs mb-2">
                   <span className={`px-1.5 py-0.5 border ${theme.chip}`}>
@@ -105,7 +105,7 @@ export default async function WriteupPlatformPage({ params }: PageProps) {
                       : "dojo"}
                   </span>
                   {mod.belt && (
-                    <span className="px-1.5 py-0.5 border border-orange-900/80 bg-orange-950/40 text-orange-400 font-semibold">
+                    <span className="px-1.5 py-0.5 border border-orange-900/80 bg-orange-950/40 text-orange-400 light:border-orange-700/40 light:bg-orange-500/10 light:text-orange-700 font-semibold">
                       🥋 {mod.belt} Track
                     </span>
                   )}

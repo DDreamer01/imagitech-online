@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import Search from "./Search";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_LINKS = [
   { href: "/blog", label: "Blog" },
@@ -154,7 +155,7 @@ export default function Header() {
                     </Link>
                     {/* Dropdown panel (opens on hover or keyboard focus) */}
                     <div className="absolute right-0 top-full pt-2 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 ease-out z-50">
-                      <div className="min-w-[150px] border border-slate-800/80 bg-slate-950 py-1.5 shadow-lg shadow-black/40">
+                      <div className="min-w-[150px] border border-slate-800/80 bg-slate-950 light:bg-slate-900 py-1.5 shadow-lg shadow-black/40 brutal-card-static">
                         {WHOAMI_CHILDREN.map((child) => (
                           <Link
                             key={child.href}
@@ -189,12 +190,16 @@ export default function Header() {
                 )
               )}
             </nav>
-            <Search />
+            <div className="flex items-center gap-2.5">
+              <Search />
+              <ThemeToggle />
+            </div>
           </div>
 
-          {/* Mobile Right Side (Search + Hamburger) */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* Mobile Right Side (Search + ThemeToggle + Hamburger) */}
+          <div className="flex md:hidden items-center gap-2.5">
             <Search />
+            <ThemeToggle />
             <button
               ref={triggerRef}
               onClick={() => setIsOpen(!isOpen)}

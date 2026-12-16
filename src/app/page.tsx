@@ -35,19 +35,19 @@ export default function HomePage() {
         <div className="pt-2 flex flex-wrap items-center gap-3">
           <Link
             href="/writeups"
-            className="inline-flex items-center gap-2 bg-sky-400 text-slate-950 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider hover:bg-sky-300 transition-colors"
+            className="inline-flex items-center gap-2 bg-sky-400 text-slate-950 light:text-slate-900 px-4 py-2.5 text-xs font-mono font-bold uppercase tracking-wider hover:bg-sky-300 brutal-btn transition-colors"
           >
             Explore Writeups →
           </Link>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 border border-slate-700 text-slate-200 px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider hover:bg-slate-900 hover:border-slate-500 transition-colors"
+            className="inline-flex items-center gap-2 border border-slate-700 light:bg-slate-900 text-slate-200 px-4 py-2.5 text-xs font-mono font-semibold uppercase tracking-wider hover:bg-slate-900 hover:border-slate-500 brutal-btn transition-colors"
           >
             View Projects
           </Link>
           <Link
             href="/notes"
-            className="inline-flex items-center gap-2 border border-slate-800 text-slate-400 px-4 py-2.5 text-xs font-mono uppercase tracking-wider hover:text-slate-200 hover:border-slate-700 transition-colors"
+            className="inline-flex items-center gap-2 border border-slate-800 light:bg-slate-900 text-slate-400 px-4 py-2.5 text-xs font-mono uppercase tracking-wider hover:text-slate-200 hover:border-slate-700 brutal-btn transition-colors"
           >
             Wiki Notes
           </Link>
@@ -55,7 +55,7 @@ export default function HomePage() {
       </section>
 
       {/* Laboratory Status Dashboard: Framed Brutalist Telemetry */}
-      <section className="border border-slate-800 bg-slate-950/40 p-6">
+      <section className="border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card-static p-6">
         <div className="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-6 gap-2">
           <div className="flex items-center gap-2.5 font-mono text-xs font-bold text-slate-200 uppercase tracking-wider">
             <span className="inline-block w-2 h-2 bg-emerald-500 animate-pulse"></span>
@@ -69,7 +69,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm font-mono">
           {/* Panel 1: Live public services */}
           <div className="space-y-3">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-sky-400 font-bold border-b border-slate-900 pb-1.5 flex items-center justify-between">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-sky-400 font-bold border-b border-slate-900 light:border-slate-800 pb-1.5 flex items-center justify-between">
               <span>[ 01 ] Services</span>
               <span className="text-[10px] text-slate-600">active</span>
             </div>
@@ -103,7 +103,7 @@ export default function HomePage() {
 
           {/* Panel 2: Azure cloud regions / VM locations */}
           <div className="space-y-3">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-400 font-bold border-b border-slate-900 pb-1.5 flex items-center justify-between">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-emerald-400 font-bold border-b border-slate-900 light:border-slate-800 pb-1.5 flex items-center justify-between">
               <span>[ 02 ] Networks</span>
               <span className="text-[10px] text-slate-600">routing</span>
             </div>
@@ -118,7 +118,7 @@ export default function HomePage() {
 
           {/* Panel 3: Technology stack */}
           <div className="space-y-3">
-            <div className="text-[11px] uppercase tracking-[0.2em] text-slate-400 font-bold border-b border-slate-900 pb-1.5 flex items-center justify-between">
+            <div className="text-[11px] uppercase tracking-[0.2em] text-slate-400 font-bold border-b border-slate-900 light:border-slate-800 pb-1.5 flex items-center justify-between">
               <span>[ 03 ] Stack</span>
               <span className="text-[10px] text-slate-600">engine</span>
             </div>
@@ -238,7 +238,7 @@ export default function HomePage() {
               {projects.map((project, idx) => (
                 <div
                   key={project.slug}
-                  className="group relative border border-slate-800 bg-slate-950/20 p-5 hover:border-slate-700 transition-all hover:bg-slate-900/40"
+                  className="group relative border border-slate-800 bg-slate-950/20 light:bg-slate-900 brutal-card p-5 hover:border-slate-700 transition-all hover:bg-slate-900/40 light:hover:bg-slate-900"
                 >
                   <div className="flex items-center justify-between mb-2">
                     <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
@@ -330,7 +330,7 @@ export default function HomePage() {
           </div>
 
           {/* Quick System Links */}
-          <div className="p-5 border border-slate-800 bg-slate-950/30 space-y-3 font-mono text-xs">
+          <div className="p-5 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static space-y-3 font-mono text-xs">
             <h3 className="font-bold text-slate-200 border-b border-slate-800/80 pb-2 uppercase tracking-wider text-[11px]">
               System Indexes
             </h3>

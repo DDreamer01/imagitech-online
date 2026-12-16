@@ -72,7 +72,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
         </Link>
 
         {/* Post Header: Framed Technical Dossier */}
-        <header className="mb-10 border border-slate-800 bg-slate-950/40 p-6 sm:p-8 space-y-6">
+        <header className="mb-10 border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card-static p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-3 font-mono text-xs">
             <div className="flex items-center gap-2 text-sky-400 uppercase tracking-widest text-[11px] font-bold">
               <span className="inline-block w-2 h-2 bg-sky-400"></span>
@@ -143,7 +143,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             {prevPost ? (
               <Link
                 href={`/blog/${prevPost.slug}`}
-                className="group flex-1 p-5 border border-slate-800 bg-slate-950/30 hover:border-slate-600 hover:bg-slate-900/40 transition-colors"
+                className="group flex-1 p-5 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900 transition-colors"
               >
                 <div className="text-[10px] uppercase tracking-widest text-slate-500 mb-1 flex items-center gap-1.5">
                   <span>←</span>
@@ -155,7 +155,7 @@ export default async function BlogPostDetailPage({ params }: PageProps) {
             {nextPost ? (
               <Link
                 href={`/blog/${nextPost.slug}`}
-                className="group flex-1 p-5 border border-slate-800 bg-slate-950/30 hover:border-slate-600 hover:bg-slate-900/40 transition-colors text-right"
+                className="group flex-1 p-5 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900 transition-colors text-right"
               >
                 <div className="text-[10px] uppercase tracking-widest text-slate-500 mb-1 flex items-center justify-end gap-1.5">
                   <span>[ NEXT ]</span>

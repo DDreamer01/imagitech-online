@@ -187,19 +187,19 @@ function renderWriteupArticle(
         </div>
 
         {/* Header: Framed Spec Dossier */}
-        <header className="mb-10 border border-slate-800 bg-slate-950/40 p-6 sm:p-8 space-y-4">
+        <header className="mb-10 border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card-static p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 gap-3 font-mono text-xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`px-2 py-0.5 border ${theme.chip} uppercase tracking-wider text-[11px] font-bold`}>
                 {platform.name}
               </span>
               {modName && (
-                <span className="px-2 py-0.5 border border-slate-800 bg-slate-900/60 text-slate-300 uppercase tracking-wider text-[11px]">
+                <span className="px-2 py-0.5 border border-slate-800 bg-slate-900/60 light:bg-sky-950 text-slate-300 uppercase tracking-wider text-[11px]">
                   {modName}
                 </span>
               )}
               {writeup.belt && (
-                <span className="px-2 py-0.5 border border-orange-900 bg-orange-950/40 text-orange-400 font-semibold text-[11px]">
+                <span className="px-2 py-0.5 border border-orange-900 bg-orange-950/40 text-orange-400 light:border-orange-700/40 light:bg-orange-500/10 light:text-orange-700 font-semibold text-[11px]">
                   🥋 {writeup.belt}
                 </span>
               )}
@@ -383,14 +383,14 @@ export default async function WriteupCatchAllPage({ params }: PageProps) {
                         <Link
                           key={item.slug}
                           href={`/writeups/${platformSlug}/${moduleOrSlug}/${item.slug}`}
-                          className="group block border border-slate-800 bg-slate-950/40 p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40"
+                          className="group block border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900"
                         >
                           <div className="flex flex-wrap items-center gap-2 font-mono text-xs mb-2">
-                            <span className="px-1.5 py-0.5 border border-slate-800 bg-slate-900/60 text-slate-400">
+                            <span className="px-1.5 py-0.5 border border-slate-800 bg-slate-900/60 light:bg-sky-950 text-slate-400">
                               Module {item.number}
                             </span>
                             {isCompleted && (
-                              <span className="px-1.5 py-0.5 border border-orange-900 bg-orange-950/40 text-orange-400 font-mono text-xs">
+                              <span className="px-1.5 py-0.5 border border-orange-900 bg-orange-950/40 text-orange-400 light:border-orange-700/40 light:bg-orange-500/10 light:text-orange-700 font-mono text-xs">
                                 🟠 Completed
                               </span>
                             )}
@@ -427,7 +427,7 @@ export default async function WriteupCatchAllPage({ params }: PageProps) {
                             <span className="text-slate-300 font-semibold">{item.name}</span>
                           </div>
                           {isNext ? (
-                            <span className="font-mono text-[11px] px-1.5 py-0.5 border border-yellow-900/80 bg-yellow-950/30 text-yellow-400">
+                            <span className="font-mono text-[11px] px-1.5 py-0.5 border border-yellow-900/80 bg-yellow-950/30 text-yellow-400 light:border-amber-700/40 light:bg-amber-500/10 light:text-amber-700">
                               Next Up
                             </span>
                           ) : (
@@ -463,7 +463,7 @@ export default async function WriteupCatchAllPage({ params }: PageProps) {
                         <Link
                           key={writeup.slug}
                           href={`/writeups/${platformSlug}/${moduleOrSlug}/${writeup.slug}`}
-                          className="group block border border-slate-800 bg-slate-950/40 p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40"
+                          className="group block border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card p-5 transition-colors hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900"
                         >
                           <div className="flex flex-wrap items-center gap-2 font-mono text-xs mb-2">
                             {writeup.difficulty && (

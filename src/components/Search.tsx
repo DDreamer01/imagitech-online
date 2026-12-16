@@ -188,7 +188,7 @@ export default function Search() {
       {/* Navigation Trigger Button */}
       <button
         onClick={() => setIsOpen(true)}
-        className="flex items-center gap-0 md:gap-2 px-2 md:px-3 py-1.5 border border-slate-800 bg-slate-950/60 text-slate-400 hover:border-slate-700 hover:text-slate-200 text-xs font-mono select-none focus:outline-none focus:ring-1 focus:ring-sky-500/50"
+        className="flex items-center gap-0 md:gap-2 px-2 md:px-3 py-1.5 border border-slate-800 bg-slate-950/60 light:bg-slate-900 brutal-btn text-slate-400 hover:border-slate-700 hover:text-slate-200 text-xs font-mono select-none focus:outline-none focus:ring-1 focus:ring-sky-500/50 cursor-pointer"
         aria-haspopup="dialog"
         aria-expanded={isOpen}
         aria-label="Open search dialog"
@@ -197,7 +197,7 @@ export default function Search() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
         </svg>
         <span className="hidden md:inline">search()</span>
-        <kbd className="hidden md:inline-block px-1.5 py-0.5 bg-slate-900 border border-slate-800 text-[10px] text-slate-500 font-sans tracking-tight">
+        <kbd className="hidden md:inline-block px-1.5 py-0.5 bg-slate-900 light:bg-sky-950 border border-slate-800 text-[10px] text-slate-500 font-sans tracking-tight">
           ⌘K
         </kbd>
       </button>
@@ -218,7 +218,7 @@ export default function Search() {
           >
             {/* Dialog Body */}
             <div 
-              className="relative w-full max-w-xl border border-slate-800 bg-slate-900 shadow-2xl overflow-hidden flex flex-col max-h-[60vh] text-left"
+              className="relative w-full max-w-xl border border-slate-800 bg-slate-900 shadow-2xl brutal-card-static overflow-hidden flex flex-col max-h-[60vh] text-left"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Search Input Box */}

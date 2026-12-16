@@ -55,9 +55,9 @@ export default function CodeBlock({ children, title, ...props }: CodeBlockProps)
   };
 
   return (
-    <div className="relative group my-8 overflow-hidden border border-slate-800 bg-slate-950/40">
+    <div className="relative group my-8 overflow-hidden border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card-static">
       {/* Code Header Bar */}
-      <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-950/70 text-xs font-mono">
+      <div className="flex items-center justify-between px-4 py-2 border-b border-slate-800 bg-slate-950/70 light:bg-sky-950 light:border-[#1C1917] text-xs font-mono">
         <div className="flex items-center gap-2">
           <span className="inline-block w-1.5 h-1.5 bg-sky-400"></span>
           <span className="text-slate-400 font-bold tracking-wider uppercase text-[11px]">{displayTitle}</span>
@@ -65,7 +65,7 @@ export default function CodeBlock({ children, title, ...props }: CodeBlockProps)
         <button
           onClick={handleCopy}
           data-testid="copy-button"
-          className="flex items-center gap-1.5 px-2.5 py-1 border border-slate-800 bg-slate-900/60 hover:border-slate-600 hover:bg-slate-800 text-slate-300 transition-colors uppercase text-[10px] tracking-wider font-mono focus:outline-none focus:ring-1 focus:ring-sky-500/50"
+          className="flex items-center gap-1.5 px-2.5 py-1 border border-slate-800 bg-slate-900/60 hover:border-slate-600 hover:bg-slate-800 light:bg-slate-900 light:border-[#1C1917] light:hover:bg-slate-950 text-slate-300 transition-colors uppercase text-[10px] tracking-wider font-mono focus:outline-none focus:ring-1 focus:ring-sky-500/50 cursor-pointer"
           aria-label={copied ? "Code copied" : "Copy code snippet"}
         >
           {copied ? (

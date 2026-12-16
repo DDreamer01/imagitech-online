@@ -38,7 +38,7 @@ export default function ProjectsListingPage() {
             {featured.map((project, idx) => (
               <div 
                 key={project.slug} 
-                className="group relative flex flex-col justify-between border border-slate-800 bg-slate-950/40 p-6 hover:border-slate-600 hover:bg-slate-900/40 transition-all"
+                className="group relative flex flex-col justify-between border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card p-6 hover:border-slate-600 hover:bg-slate-900/40 light:hover:bg-slate-900 transition-all"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3 font-mono text-[11px]">
@@ -67,7 +67,7 @@ export default function ProjectsListingPage() {
                   </p>
                 </div>
                 
-                <div className="mt-6 space-y-3 pt-4 border-t border-slate-900">
+                <div className="mt-6 space-y-3 pt-4 border-t border-slate-900 light:border-slate-800">
                   <div className="flex flex-wrap gap-1.5">
                     {project.technologies.slice(0, 4).map((tech) => (
                       <span 

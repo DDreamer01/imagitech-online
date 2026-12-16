@@ -45,7 +45,7 @@ export default function WriteupsHubPage() {
               <Link
                 key={platform.slug}
                 href={`/writeups/${platform.slug}`}
-                className={`group flex flex-col justify-between border border-slate-800 bg-slate-950/40 p-6 transition-all ${theme.borderHover} hover:bg-slate-900/60`}
+                className={`group flex flex-col justify-between border border-slate-800 bg-slate-950/40 light:bg-slate-900 brutal-card p-6 transition-all ${theme.borderHover} hover:bg-slate-900/60 light:hover:bg-slate-900`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3 font-mono text-[11px]">
@@ -59,7 +59,7 @@ export default function WriteupsHubPage() {
                     </span>
                   </div>
 
-                  <h2 className={`text-xl font-bold ${theme.text} group-hover:text-white transition-colors`}>
+                  <h2 className={`text-xl font-bold ${theme.text} group-hover:text-slate-100 transition-colors`}>
                     {platform.name}
                   </h2>
 

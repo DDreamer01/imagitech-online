@@ -66,15 +66,15 @@ const components = {
     <li className="text-slate-300 leading-relaxed" {...props} />
   ),
   blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
-    <blockquote className="border-l-2 border-sky-400 border-t border-r border-b border-slate-800/80 pl-5 pr-4 py-3.5 my-8 text-slate-300 bg-slate-950/40 font-mono text-sm leading-relaxed" {...props} />
+    <blockquote className="border-l-2 border-sky-400 border-t border-r border-b border-slate-800/80 light:border-l-4 pl-5 pr-4 py-3.5 my-8 text-slate-300 bg-slate-950/40 light:bg-slate-900 brutal-card-static font-mono text-sm leading-relaxed" {...props} />
   ),
   table: (props: React.TableHTMLAttributes<HTMLTableElement>) => (
-    <div className="overflow-x-auto my-8 border border-slate-800 bg-slate-950/30">
+    <div className="overflow-x-auto my-8 border border-slate-800 bg-slate-950/30 light:bg-slate-900 brutal-card-static">
       <table className="min-w-full divide-y divide-slate-800 text-sm font-sans" {...props} />
     </div>
   ),
   thead: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
-    <thead className="bg-slate-900/80 text-slate-200 font-mono text-xs uppercase tracking-wider border-b border-slate-800" {...props} />
+    <thead className="bg-slate-900/80 light:bg-sky-950 text-slate-200 font-mono text-xs uppercase tracking-wider border-b border-slate-800" {...props} />
   ),
   tbody: (props: React.HTMLAttributes<HTMLTableSectionElement>) => (
     <tbody className="divide-y divide-slate-800/40 text-slate-300" {...props} />
@@ -239,6 +239,82 @@ const customMutedTheme = {
   ],
 };
 
+const customPaperTheme = {
+  name: "custom-paper",
+  type: "light",
+  colors: {
+    "editor.background": "#F7F6F2",
+    "editor.foreground": "#1C1917",
+  },
+  tokenColors: [
+    {
+      scope: [
+        "keyword",
+        "storage.type",
+        "storage.modifier",
+        "constant.language",
+        "variable.language.this",
+      ],
+      settings: {
+        foreground: "#B55437",
+      },
+    },
+    {
+      scope: [
+        "string",
+        "string.regexp",
+        "punctuation.definition.string",
+      ],
+      settings: {
+        foreground: "#15803D",
+      },
+    },
+    {
+      scope: [
+        "comment",
+        "punctuation.definition.comment",
+      ],
+      settings: {
+        foreground: "#78716C",
+      },
+    },
+    {
+      scope: [
+        "entity.name.function",
+        "support.function",
+        "variable.function",
+      ],
+      settings: {
+        foreground: "#1D4ED8",
+      },
+    },
+    {
+      scope: [
+        "variable",
+        "variable.parameter",
+        "variable.other",
+        "support.type",
+        "support.class",
+        "punctuation",
+        "meta.brace",
+      ],
+      settings: {
+        foreground: "#1C1917",
+      },
+    },
+    {
+      scope: [
+        "constant.numeric",
+        "constant.character",
+        "constant.other",
+      ],
+      settings: {
+        foreground: "#B45309",
+      },
+    },
+  ],
+};
+
 interface MdxProps {
   source: string;
 }
@@ -265,7 +341,10 @@ export default function Mdx({ source }: MdxProps) {
             [
               rehypePrettyCode,
               {
-                theme: customMutedTheme,
+                theme: {
+                  dark: customMutedTheme,
+                  light: customPaperTheme,
+                },
                 keepBackground: false,
               },
             ],
