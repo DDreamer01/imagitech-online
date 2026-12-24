@@ -528,7 +528,7 @@ export function getWriteupsByModule(platformSlug: string, moduleSlug: string): W
       }
     })
     .filter((w) => w.published)
-    .sort((a, b) => a.slug.localeCompare(b.slug));
+    .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }));
 }
 
 /**
