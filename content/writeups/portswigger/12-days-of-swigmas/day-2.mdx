@@ -1,0 +1,24 @@
+---
+title: "Day 2: Limit-overrun race condition"
+description: "12 Days of Swigmas Day 2: stacking the one-use JINGLE20 coupon 19 times in a single-packet race drops the l33t Lightweight Leader Jacket from $1337 to $19.25."
+date: "2026-12-24"
+published: true
+---
+
+# Day 2: Limit-overrun race condition
+
+[12 Days of Swigmas](https://portswigger.net/burp/swigmas)
+
+This lab gives an approachable introduction to working hand in hand with Burp AT and shows how to use the limit-overrun-race-condition skill. The objective is to buy the l33t Lightweight Leader Jacket.
+
+**Login:** `wiener:mistletoe`
+
+![The shop listing with the $1337.00 jacket](/images/writeups/portswigger/swigmas-day2-shop.png)
+
+The jacket costs $1337, but we only had $75 store credit. The shop also issues a CSRF token. When applied, the coupon `JINGLE20` gives -$267.40 (20% of $1337), bringing the total to $1069.60.
+
+When the coupon is applied multiple times simultaneously, it overruns the one-use limit. The JINGLE20 coupon was stacked 19 times. With compound 20% reductions ($1337 x 0.80^19 is approximately $19.26), the price dropped from $1,337.00 to $19.25:
+
+![Burp AT result showing 19 successful coupon applications](/images/writeups/portswigger/swigmas-day2-result.png)
+
+![Burp AT completing the purchase at the reduced total](/images/writeups/portswigger/swigmas-day2-checkout.png)

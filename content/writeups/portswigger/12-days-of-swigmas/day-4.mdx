@@ -1,0 +1,34 @@
+---
+title: "Day 4: URL validation bypass SSRF"
+description: "12 Days of Swigmas Day 4: the stock checker validates its stockApi URL poorly, so 127.0.1 reaches the loopback-only ops console and upgrades wiener to administrator."
+date: "2026-12-24"
+published: true
+---
+
+# Day 4: URL validation bypass SSRF
+
+[12 Days of Swigmas](https://portswigger.net/burp/swigmas)
+
+This lab shows how to use the url-validation-bypass skill. The objective is to make wiener an administrator.
+
+**Login:** `wiener:mistletoe`
+
+![The shop home page at the start of the lab](/images/writeups/portswigger/swigmas-day4-shop.png)
+
+The stock-check feature at `/product/stock` fetches a user-supplied `stockApi` URL. Its URL validation blocked lowercase `localhost` and `127.0.0.1`, but was bypassed with `127.0.1` or uppercase `LOCALHOST`:
+
+![Burp AT winning SSRF request through 127.0.0.1](/images/writeups/portswigger/swigmas-day4-request.png)
+
+Use SSRF to reach the loopback-only admin panel and view users:
+
+```text
+stockApi=http://127.0.1/ops-console
+```
+
+Then trigger the role change:
+
+```text
+/ops-roles?username=wiener&action=upgrade
+```
+
+![The lab solved banner after the role upgrade](/images/writeups/portswigger/swigmas-day4-solved.png)

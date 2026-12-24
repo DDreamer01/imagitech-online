@@ -1,0 +1,20 @@
+---
+title: "Day 3: Parameter pollution password reset"
+description: "12 Days of Swigmas Day 3: server-side parameter pollution in POST /forgot-password leaks the administrator password-reset token, leading to an admin takeover and deleting the user Grinch."
+date: "2026-12-24"
+published: true
+---
+
+# Day 3: Parameter pollution password reset
+
+[12 Days of Swigmas](https://portswigger.net/burp/swigmas)
+
+This lab shows the possibilities of using the parameter-pollution skill. The objective is to delete the user Grinch.
+
+![The shop home page at the start of the lab](/images/writeups/portswigger/swigmas-day3-shop.png)
+
+The server-side parameter pollution is in `POST /forgot-password`, where the username body parameter is passed unsanitised to an internal API. The injection leaks the password-reset token, and with that we have the ability to reset the administrator's password, obtain access to the admin dashboard, and then delete the user Grinch:
+
+![Burp AT request leaking the administrator reset token through the polluted username parameter](/images/writeups/portswigger/swigmas-day3-leak-request.png)
+
+![The response containing the administrator password-reset token](/images/writeups/portswigger/swigmas-day3-token-response.png)

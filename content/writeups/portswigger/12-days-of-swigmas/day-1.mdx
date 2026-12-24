@@ -1,0 +1,22 @@
+---
+title: "Day 1: SQL injection authentication bypass"
+description: "12 Days of Swigmas Day 1: Burp AT solves the lab end to end, and SQL injection in the login username field logs in as Santa."
+date: "2026-12-24"
+published: true
+---
+
+# Day 1: SQL injection authentication bypass
+
+[12 Days of Swigmas](https://portswigger.net/burp/swigmas)
+
+This is a set of twelve new Web Security Academy labs, released over the period from 14 to 24 December to be solved in Burp Suite Professional, using granted Swigmas Burp AT credits.
+
+![The 12 Days of Swigmas landing page](/images/writeups/portswigger/swigmas-day1-landing.png)
+
+## Objective
+
+The objective is to log in as Santa. Day one was solved straight up by Burp AT, with the vulnerability being SQL injection. The username field was injectable, and sending the payload `santa' OR 1=1--` as the username bypassed authentication entirely:
+
+![Burp AT request sending the SQL injection payload in the username field](/images/writeups/portswigger/swigmas-day1-request.png)
+
+![Day 01 complete with the lab solved banner](/images/writeups/portswigger/swigmas-day1-solved.png)

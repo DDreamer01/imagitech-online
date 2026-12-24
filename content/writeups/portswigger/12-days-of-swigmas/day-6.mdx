@@ -1,0 +1,40 @@
+---
+title: "Day 6: Cookie sandwich session leak"
+description: "12 Days of Swigmas Day 6: RFC 2109 quoted-string cookie parsing plus a reflected XSS sandwich steals holly's HttpOnly session and changes her email."
+date: "2026-12-24"
+published: true
+---
+
+# Day 6: Cookie sandwich session leak
+
+[12 Days of Swigmas](https://portswigger.net/burp/swigmas)
+
+This lab demonstrates the cookie-security skill, the Cookie Sandwich. The objective is to change the email address of holly.
+
+**Login:** `wiener:mistletoe`
+
+![The blog home page](/images/writeups/portswigger/swigmas-day6-blog.png)
+
+1. Found reflected XSS in the search parameter (`/?search=...`), because the search term is reflected unescaped, giving same-origin JavaScript on the target.
+2. Found that `/stats/viewed` sets `postId` without `HttpOnly` (`SameSite=None`) and reflects its value in JSON on the next request: `{"postId":"7"}`.
+3. The server supports RFC 2109 `$Version=1` quoted-string cookie parsing. With `$Version=1` first, a quoted `postId` value swallows subsequent cookies, while the embedded `session` is still used for auth:
+
+```text
+Cookie: $Version=1; postId="CANARY1; session=<victim>; CANARY2=" → {"postId":"CANARY1; session=<victim>; CANARY2="}
+```
+
+4. From the same-origin XSS, set cookies so Chrome orders the sandwich ahead of the real session:
+
+```text
+$Version=1; path=/stats/viewed
+postId="SANDWICH; path=/stats/viewed
+closer="; path=/
+```
+
+Chrome sends: `$Version=1; postId="SANDWICH; ...; session=<holly>; closer="`. `fetch('/stats/viewed?postId=8')` then returns holly's HttpOnly session (plus `victim-fingerprint` and `secret`) in JSON, exfiltrated through an image request. This proof is shown in the Burp AT analysis:
+
+![Proof-of-concept request and response for the cookie sandwich](/images/writeups/portswigger/swigmas-day6-proof.png)
+
+5. The XSS also fetched `/my-account`, extracted the CSRF token, and POSTed to `/my-account/change-email` with `email=holly@attacker.example&csrf=...`. Lab solved.
+
+![Day 06 complete with the lab solved](/images/writeups/portswigger/swigmas-day6-solved.png)
